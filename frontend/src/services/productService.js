@@ -45,6 +45,18 @@ export async function getMyProducts() {
   return data;
 }
 
+export async function getFounderAnalytics(filters = {}, { signal } = {}) {
+  const params = {};
+  for (const key of ['productId', 'category', 'from', 'to', 'granularity']) {
+    if (filters[key]) {
+      params[key] = filters[key];
+    }
+  }
+
+  const { data } = await api.get('/founder/analytics', { params, signal });
+  return data;
+}
+
 export async function getDiscoverableProducts({
   search = '',
   category = '',
@@ -108,6 +120,15 @@ export async function getProductInsights(productId, { signal } = {}) {
   const { data } = await api.get(`/products/${productId}/insights`, {
     signal,
     timeout: 40000,
+  });
+  return data;
+}
+
+export async function downloadProductValidationReport(productId, { signal } = {}) {
+  const { data } = await api.get(`/products/${productId}/report.pdf`, {
+    responseType: 'blob',
+    signal,
+    timeout: 45000,
   });
   return data;
 }

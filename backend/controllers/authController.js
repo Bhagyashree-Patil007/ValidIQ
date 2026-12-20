@@ -68,7 +68,7 @@ const register = async (req, res, next) => {
     const existingUser = await User.findOne({ email: normalizedEmail });
     if (existingUser) {
       return res.status(409).json({
-        message: "An account with this email already exists.",
+        message: "Unable to complete registration with the provided information.",
       });
     }
 
@@ -89,7 +89,7 @@ const register = async (req, res, next) => {
   } catch (error) {
     if (error.code === 11000) {
       return res.status(409).json({
-        message: "An account with this email already exists.",
+        message: "Unable to complete registration with the provided information.",
       });
     }
     next(error);

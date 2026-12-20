@@ -156,6 +156,10 @@ export default function FounderDashboard() {
           </div>
 
           <div className="flex flex-col gap-3 sm:flex-row">
+            <Button variant="secondary" to="/founder/analytics">
+              <BarChart3 className="h-4 w-4" />
+              Analytics dashboard
+            </Button>
             <Button to="/founder/products/new">
               <PackagePlus className="h-4 w-4" />
               New product idea
