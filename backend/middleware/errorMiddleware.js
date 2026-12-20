@@ -8,7 +8,7 @@ const notFound = (req, res) => {
 const errorHandler = (err, _req, res, _next) => {
   if (err.code === 11000) {
     return res.status(409).json({
-      message: "An account with this email already exists.",
+      message: "Unable to complete registration with the provided information.",
     });
   }
 

@@ -2,20 +2,20 @@
 const fs = require("fs");
 const path = require("path");
 const express = require("express");
-const cors = require("cors");
 require("dotenv").config();
 
 const connectDB = require("./config/db");
 const authRoutes = require("./routes/authRoutes");
 const productRoutes = require("./routes/productRoutes");
 const { notFound, errorHandler } = require("./middleware/errorMiddleware");
+const { configureSecurity } = require("./middleware/securityMiddleware");
 
 const app = express();
 const uploadsPath = path.join(__dirname, "uploads");
 
 fs.mkdirSync(uploadsPath, { recursive: true });
 
-app.use(cors());
+configureSecurity(app);
 app.use(express.json());
 app.use(
     "/uploads",

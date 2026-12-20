@@ -27,7 +27,9 @@ npm install
 npm run dev
 ```
 
-Make sure `backend/.env` contains `PORT`, `MONGO_URI`, `JWT_SECRET`, and `GEMINI_API_KEY` for Phase 7 AI insights. Gemini requests run only on the backend. Never commit `.env` files to Git.
+Make sure `backend/.env` contains `PORT`, `MONGO_URI`, `JWT_SECRET`, and `GEMINI_API_KEY` for Phase 7 AI insights. For production, configure `FRONTEND_ORIGIN` on the backend as the frontend's exact HTTPS origin (without a path). The local `http://localhost:5173` origin is allowed by default. Requests carrying any other browser origin are rejected. Gemini requests run only on the backend. Never commit `.env` files to Git.
+
+`backend/.env.example` documents the backend configuration names; copy it to `backend/.env` and fill in the values locally. The frontend `.env.example` is only for `VITE_API_URL`.
 
 ### Frontend
 
