@@ -1,9 +1,11 @@
 import { useEffect, useState } from 'react';
 import {
   ArrowLeft,
+  Download,
   ImageOff,
   Lightbulb,
   MessageSquareText,
+  Loader2,
   RefreshCw,
   Sparkles,
   ThumbsDown,
@@ -19,11 +21,39 @@ import EmptyState from '../../components/common/EmptyState.jsx';
 import Loader from '../../components/common/Loader.jsx';
 import { getApiErrorMessage } from '../../services/api.js';
 import {
+  downloadProductValidationReport,
   getProductImageUrl,
   getProductInsights,
   getProductValidation,
 } from '../../services/productService.js';
 import { formatCurrency, formatDate } from '../../utils/formatters.js';
+
+async function getReportErrorMessage(error) {
+  const fallback = getApiErrorMessage(
+    error,
+    'Unable to generate the PDF report. Please try again.'
+  );
+  const responseData = error.response?.data;
+
+  if (typeof Blob === 'undefined' || !(responseData instanceof Blob)) {
+    return fallback;
+  }
+
+  const text = await responseData.text().catch(() => '');
+  if (!text) {
+    return fallback;
+  }
+
+  try {
+    const payload = JSON.parse(text);
+    return typeof payload.message === 'string' ? payload.message : fallback;
+  } catch (parseError) {
+    if (parseError instanceof SyntaxError) {
+      return fallback;
+    }
+    throw parseError;
+  }
+}
 
 export default function FounderProductValidationPage() {
   const { id } = useParams();
@@ -35,6 +65,8 @@ export default function FounderProductValidationPage() {
   const [loadingInsights, setLoadingInsights] = useState(true);
   const [insightsError, setInsightsError] = useState('');
   const [insightsRetry, setInsightsRetry] = useState(0);
+  const [reportLoading, setReportLoading] = useState(false);
+  const [reportError, setReportError] = useState('');
 
   useEffect(() => {
     const controller = new AbortController();
@@ -130,6 +162,45 @@ export default function FounderProductValidationPage() {
       sentimentDistribution.neutral
     : 0;
 
+  const downloadReport = async () => {
+    if (!product || reportLoading) {
+      return;
+    }
+
+    setReportLoading(true);
+    setReportError('');
+    try {
+      const reportBlob = await downloadProductValidationReport(id);
+      const objectUrl = URL.createObjectURL(reportBlob);
+      const anchor = document.createElement('a');
+      const slug = product.title
+        .toLowerCase()
+        .replace(/[^a-z0-9]+/g, '-')
+        .replace(/^-+|-+$/g, '')
+        .slice(0, 60);
+      anchor.href = objectUrl;
+      anchor.download = `validiq-${slug || 'product'}-validation-report.pdf`;
+      anchor.style.display = 'none';
+      document.body.appendChild(anchor);
+      anchor.click();
+      anchor.remove();
+      window.setTimeout(() => URL.revokeObjectURL(objectUrl), 1000);
+    } catch (requestError) {
+      try {
+        setReportError(await getReportErrorMessage(requestError));
+      } catch {
+        setReportError(
+          getApiErrorMessage(
+            requestError,
+            'Unable to generate the PDF report. Please try again.'
+          )
+        );
+      }
+    } finally {
+      setReportLoading(false);
+    }
+  };
+
   const summaryItems = summary
     ? [
         {
@@ -181,10 +252,34 @@ export default function FounderProductValidationPage() {
 
   return (
     <div className="mx-auto max-w-6xl px-4 py-8 sm:px-6 sm:py-10 lg:px-8">
-      <Button to="/founder/dashboard" variant="ghost" className="mb-5">
-        <ArrowLeft className="h-4 w-4" />
-        Back to dashboard
-      </Button>
+      <div className="mb-5 flex flex-wrap items-center justify-between gap-3">
+        <Button to="/founder/dashboard" variant="ghost">
+          <ArrowLeft className="h-4 w-4" />
+          Back to dashboard
+        </Button>
+        {product && !loading && !error && (
+          <Button
+            variant="secondary"
+            onClick={downloadReport}
+            disabled={reportLoading}
+          >
+            {reportLoading ? (
+              <Loader2 className="h-4 w-4 animate-spin" />
+            ) : (
+              <Download className="h-4 w-4" />
+            )}
+            {reportLoading ? 'Generating report...' : 'Download PDF Report'}
+          </Button>
+        )}
+      </div>
+
+      {reportError && (
+        <div className="mb-5">
+          <Alert type="error" title="PDF report unavailable">
+            {reportError}
+          </Alert>
+        </div>
+      )}
 
       <div className="mb-6">
         <p className="text-sm font-semibold text-indigo-600">Founder workspace</p>

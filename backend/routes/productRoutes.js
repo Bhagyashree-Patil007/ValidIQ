@@ -20,6 +20,7 @@ const {
 } = require("../controllers/feedbackController");
 const { getProductValidation } = require("../controllers/validationController");
 const { getProductInsights } = require("../controllers/insightsController");
+const { generateProductReport } = require("../controllers/reportController");
 
 const router = express.Router();
 const founderOnly = [protect, authorizeRoles("founder")];
@@ -31,6 +32,7 @@ router.get("/discover", ...consumerOnly, getDiscoverableProducts);
 router.get("/discover/:id", ...consumerOnly, getDiscoverableProductById);
 router.get("/:id/validation", ...founderOnly, getProductValidation);
 router.get("/:id/insights", ...founderOnly, getProductInsights);
+router.get("/:id/report.pdf", ...founderOnly, generateProductReport);
 router.get("/:id/vote", ...consumerOnly, getMyProductVote);
 router.put("/:id/vote", ...consumerOnly, saveMyProductVote);
 router.get("/:id/feedback/mine", ...consumerOnly, getMyProductFeedback);

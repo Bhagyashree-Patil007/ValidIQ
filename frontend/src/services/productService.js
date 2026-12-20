@@ -124,6 +124,15 @@ export async function getProductInsights(productId, { signal } = {}) {
   return data;
 }
 
+export async function downloadProductValidationReport(productId, { signal } = {}) {
+  const { data } = await api.get(`/products/${productId}/report.pdf`, {
+    responseType: 'blob',
+    signal,
+    timeout: 45000,
+  });
+  return data;
+}
+
 export async function getProductById(productId) {
   const { data } = await api.get(`/products/${productId}`);
   return data;

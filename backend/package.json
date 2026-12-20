@@ -21,7 +21,8 @@
     "helmet": "^9.0.0",
     "jsonwebtoken": "^9.0.0",
     "mongoose": "9.13.6",
-    "multer": "^2.5.0"
+    "multer": "^2.5.0",
+    "pdfkit": "^0.21.0"
   },
   "devDependencies": {
     "nodemon": "^3.0.0"
