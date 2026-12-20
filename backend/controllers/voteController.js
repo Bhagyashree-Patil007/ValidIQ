@@ -65,7 +65,7 @@ const saveMyProductVote = async (req, res, next) => {
     };
     const update = { $set: { vote: voteValue } };
     const options = {
-      new: true,
+      returnDocument: "after",
       upsert: true,
       runValidators: true,
       setDefaultsOnInsert: true,
