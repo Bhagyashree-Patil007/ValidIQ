@@ -41,5 +41,6 @@ const voteSchema = new mongoose.Schema(
 );
 
 voteSchema.index({ consumer: 1, product: 1 }, { unique: true });
+voteSchema.index({ product: 1, createdAt: 1 });
 
 module.exports = mongoose.model("Vote", voteSchema);

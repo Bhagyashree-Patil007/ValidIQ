@@ -45,6 +45,18 @@ export async function getMyProducts() {
   return data;
 }
 
+export async function getFounderAnalytics(filters = {}, { signal } = {}) {
+  const params = {};
+  for (const key of ['productId', 'category', 'from', 'to', 'granularity']) {
+    if (filters[key]) {
+      params[key] = filters[key];
+    }
+  }
+
+  const { data } = await api.get('/founder/analytics', { params, signal });
+  return data;
+}
+
 export async function getDiscoverableProducts({
   search = '',
   category = '',

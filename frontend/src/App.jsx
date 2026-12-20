@@ -1,6 +1,8 @@
+import { lazy, Suspense } from 'react';
 import { BrowserRouter, Route, Routes } from 'react-router-dom';
 import PublicLayout from './layouts/PublicLayout.jsx';
 import ProtectedRoute from './components/common/ProtectedRoute.jsx';
+import Loader from './components/common/Loader.jsx';
 import LandingPage from './pages/public/LandingPage.jsx';
 import HowItWorksPage from './pages/public/HowItWorksPage.jsx';
 import LoginPage from './pages/public/LoginPage.jsx';
@@ -12,6 +14,10 @@ import FounderProductValidationPage from './pages/founder/FounderProductValidati
 import ConsumerDashboard from './pages/consumer/ConsumerDashboard.jsx';
 import ConsumerProductDetailsPage from './pages/consumer/ConsumerProductDetailsPage.jsx';
 import { USER_ROLES } from './utils/constants.js';
+
+const FounderAnalyticsPage = lazy(
+  () => import('./pages/founder/FounderAnalyticsPage.jsx')
+);
 
 export default function App() {
   return (
@@ -52,6 +58,16 @@ export default function App() {
             element={
               <ProtectedRoute allowedRoles={[USER_ROLES.FOUNDER]}>
                 <FounderProductValidationPage />
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="/founder/analytics"
+            element={
+              <ProtectedRoute allowedRoles={[USER_ROLES.FOUNDER]}>
+                <Suspense fallback={<Loader fullScreen label="Loading analytics dashboard..." />}>
+                  <FounderAnalyticsPage />
+                </Suspense>
               </ProtectedRoute>
             }
           />

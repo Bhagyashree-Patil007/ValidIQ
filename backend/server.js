@@ -7,6 +7,7 @@ require("dotenv").config();
 const connectDB = require("./config/db");
 const authRoutes = require("./routes/authRoutes");
 const productRoutes = require("./routes/productRoutes");
+const analyticsRoutes = require("./routes/analyticsRoutes");
 const { notFound, errorHandler } = require("./middleware/errorMiddleware");
 const { configureSecurity } = require("./middleware/securityMiddleware");
 
@@ -35,6 +36,7 @@ app.get("/", (req, res) => {
 
 app.use("/api/auth", authRoutes);
 app.use("/api/products", productRoutes);
+app.use("/api/founder/analytics", analyticsRoutes);
 
 app.use(notFound);
 app.use(errorHandler);
