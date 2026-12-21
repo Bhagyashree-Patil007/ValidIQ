@@ -6,6 +6,7 @@ const authRoutes = require("../routes/authRoutes");
 
 test("limits failed login attempts and does not limit registration", async (t) => {
   const app = express();
+  app.set("trust proxy", 1);
   app.use(express.json());
   app.use("/api/auth", authRoutes);
 
@@ -26,7 +27,10 @@ test("limits failed login attempts and does not limit registration", async (t) =
   for (let attempt = 0; attempt < 10; attempt += 1) {
     const response = await fetch(loginUrl, {
       method: "POST",
-      headers: { "Content-Type": "application/json" },
+      headers: {
+        "Content-Type": "application/json",
+        "X-Forwarded-For": "203.0.113.10",
+      },
       body: "{}",
     });
     assert.equal(response.status, 400);
@@ -34,7 +38,10 @@ test("limits failed login attempts and does not limit registration", async (t) =
 
   const limitedResponse = await fetch(loginUrl, {
     method: "POST",
-    headers: { "Content-Type": "application/json" },
+    headers: {
+      "Content-Type": "application/json",
+      "X-Forwarded-For": "203.0.113.10",
+    },
     body: "{}",
   });
   assert.equal(limitedResponse.status, 429);

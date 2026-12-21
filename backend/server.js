@@ -12,6 +12,7 @@ const { notFound, errorHandler } = require("./middleware/errorMiddleware");
 const { configureSecurity } = require("./middleware/securityMiddleware");
 
 const app = express();
+app.set("trust proxy", 1);
 const uploadsPath = path.join(__dirname, "uploads");
 
 fs.mkdirSync(uploadsPath, { recursive: true });
