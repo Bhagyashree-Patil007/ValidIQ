@@ -52,18 +52,26 @@ const productSchema = new mongoose.Schema(
       default: "",
       trim: true,
     },
+    imagePublicId: {
+      type: String,
+      default: "",
+      trim: true,
+      select: false,
+    },
   },
   {
     timestamps: true,
     toJSON: {
       transform: (_doc, ret) => {
         delete ret.__v;
+        delete ret.imagePublicId;
         return ret;
       },
     },
     toObject: {
       transform: (_doc, ret) => {
         delete ret.__v;
+        delete ret.imagePublicId;
         return ret;
       },
     },
