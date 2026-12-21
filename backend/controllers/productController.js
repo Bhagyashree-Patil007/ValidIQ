@@ -1,11 +1,7 @@
 const mongoose = require("mongoose");
 const Product = require("../models/Product");
-const {
-  discardUploadedFile,
-  removeStoredImage,
-  toPublicImagePath,
-  verifyUploadedImage,
-} = require("../middleware/uploadMiddleware");
+const { verifyUploadedImage } = require("../middleware/uploadMiddleware");
+const cloudinaryService = require("../services/cloudinaryService");
 
 const PRODUCT_CATEGORIES = Product.PRODUCT_CATEGORIES;
 const PRICE_PATTERN = /^(?:0|[1-9]\d*)(?:\.\d{1,2})?$/;
@@ -107,25 +103,19 @@ const isValidObjectId = (id) => {
   return new mongoose.Types.ObjectId(id).toString() === id;
 };
 
-const rejectUploadedImage = async (req) => {
-  await discardUploadedFile(req);
-};
-
 const readOwnedProduct = async (req, res) => {
   const { id } = req.params;
 
   if (!isValidObjectId(id)) {
-    await rejectUploadedImage(req);
     res.status(400).json({
       message: "Invalid product identifier.",
     });
     return null;
   }
 
-  const product = await Product.findById(id);
+  const product = await Product.findById(id).select("+imagePublicId");
 
   if (!product) {
-    await rejectUploadedImage(req);
     res.status(404).json({
       message: "Product not found.",
     });
@@ -133,7 +123,6 @@ const readOwnedProduct = async (req, res) => {
   }
 
   if (product.founder.toString() !== req.user.id) {
-    await rejectUploadedImage(req);
     res.status(403).json({
       message: "You do not have permission to manage this product.",
     });
@@ -145,38 +134,57 @@ const readOwnedProduct = async (req, res) => {
 
 const acceptUploadedImage = async (req, res) => {
   if (!req.file) {
-    return "";
+    return undefined;
   }
 
   const isRealImage = await verifyUploadedImage(req.file);
   if (!isRealImage) {
-    await rejectUploadedImage(req);
     res.status(400).json({
       message: "The uploaded file is not a valid JPEG, PNG, or WebP image.",
     });
     return null;
   }
 
-  return toPublicImagePath(req.file.filename);
+  return cloudinaryService.uploadImageBuffer(req.file.buffer);
+};
+
+const forwardOperationError = async (error, uploadedImage, next) => {
+  if (!uploadedImage) {
+    return next(error);
+  }
+
+  try {
+    await cloudinaryService.deleteImage(uploadedImage.publicId);
+  } catch (cleanupError) {
+    return next(
+      new AggregateError(
+        [error, cleanupError],
+        "Product operation failed and the new Cloudinary image could not be cleaned up."
+      )
+    );
+  }
+
+  return next(error);
 };
 
 // @desc    Create a product idea for the logged-in founder
 // @route   POST /api/products
 // @access  Private/Founder
 const createProduct = async (req, res, next) => {
-  try {
-    const imagePath = await acceptUploadedImage(req, res);
-    if (imagePath === null) {
-      return;
-    }
+  let uploadedImage;
 
+  try {
     const { errors, value } = validateProductFields(req.body);
     if (errors.length > 0) {
-      await rejectUploadedImage(req);
       return res.status(400).json({
         message: errors[0],
         errors,
       });
+    }
+
+    uploadedImage = await acceptUploadedImage(req, res);
+    if (uploadedImage === null) {
+      return;
     }
 
     const product = await Product.create({
@@ -185,16 +193,17 @@ const createProduct = async (req, res, next) => {
       description: value.description,
       category: value.category,
       expectedPrice: value.expectedPrice,
-      image: imagePath,
+      image: uploadedImage?.secureUrl || "",
+      imagePublicId: uploadedImage?.publicId || "",
     });
+    uploadedImage = null;
 
     return res.status(201).json({
       message: "Product created successfully.",
       product,
     });
   } catch (error) {
-    await rejectUploadedImage(req);
-    next(error);
+    return forwardOperationError(error, uploadedImage, next);
   }
 };
 
@@ -237,15 +246,9 @@ const getProductById = async (req, res, next) => {
 // @route   PUT /api/products/:id
 // @access  Private/Founder
 const updateProduct = async (req, res, next) => {
-  let uploadedImagePath = "";
+  let uploadedImage;
 
   try {
-    const verifiedPath = await acceptUploadedImage(req, res);
-    if (verifiedPath === null) {
-      return;
-    }
-    uploadedImagePath = verifiedPath;
-
     const product = await readOwnedProduct(req, res);
     if (!product) {
       return;
@@ -253,29 +256,36 @@ const updateProduct = async (req, res, next) => {
 
     const { errors, value } = validateProductFields(req.body);
     if (errors.length > 0) {
-      if (uploadedImagePath) {
-        await removeStoredImage(uploadedImagePath);
-      }
       return res.status(400).json({
         message: errors[0],
         errors,
       });
     }
 
-    const previousImage = product.image;
+    uploadedImage = await acceptUploadedImage(req, res);
+    if (uploadedImage === null) {
+      return;
+    }
+
+    const previousImagePublicId = product.imagePublicId;
     product.title = value.title;
     product.description = value.description;
     product.category = value.category;
     product.expectedPrice = value.expectedPrice;
 
-    if (uploadedImagePath) {
-      product.image = uploadedImagePath;
+    if (uploadedImage) {
+      product.image = uploadedImage.secureUrl;
+      product.imagePublicId = uploadedImage.publicId;
     }
 
     await product.save();
+    uploadedImage = null;
 
-    if (uploadedImagePath && previousImage && previousImage !== uploadedImagePath) {
-      await removeStoredImage(previousImage);
+    if (
+      previousImagePublicId &&
+      previousImagePublicId !== product.imagePublicId
+    ) {
+      await cloudinaryService.deleteImage(previousImagePublicId);
     }
 
     return res.status(200).json({
@@ -283,10 +293,7 @@ const updateProduct = async (req, res, next) => {
       product,
     });
   } catch (error) {
-    if (uploadedImagePath) {
-      await removeStoredImage(uploadedImagePath);
-    }
-    next(error);
+    return forwardOperationError(error, uploadedImage, next);
   }
 };
 
@@ -300,9 +307,11 @@ const deleteProduct = async (req, res, next) => {
       return;
     }
 
-    const imagePath = product.image;
+    const imagePublicId = product.imagePublicId;
     await product.deleteOne();
-    await removeStoredImage(imagePath);
+    if (imagePublicId) {
+      await cloudinaryService.deleteImage(imagePublicId);
+    }
 
     return res.status(200).json({
       message: "Product deleted successfully.",
