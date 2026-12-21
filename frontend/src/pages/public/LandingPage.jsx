@@ -90,9 +90,10 @@ export default function LandingPage() {
   return (
     <div>
       {/* Hero Section */}
-      <section className="relative overflow-hidden border-b border-slate-200/70 bg-white">
-        <div className="pointer-events-none absolute inset-0 bg-grid-slate [mask-image:radial-gradient(ellipse_at_top,white_35%,transparent_75%)]" />
-        <div className="pointer-events-none absolute -top-24 left-1/2 h-[420px] w-[720px] -translate-x-1/2 rounded-full bg-indigo-500/10 blur-3xl" />
+      <section className="relative overflow-hidden border-b border-border bg-transparent">
+        <div className="pointer-events-none absolute inset-0 bg-grid-slate opacity-40 [mask-image:radial-gradient(ellipse_at_top,white_35%,transparent_75%)]" />
+        <div className="pointer-events-none absolute -top-24 left-1/2 h-[420px] w-[720px] -translate-x-1/2 rounded-full bg-primary/10 blur-3xl" />
+        <div className="pointer-events-none absolute -right-32 bottom-0 h-72 w-72 rounded-full bg-secondary/5 blur-3xl" />
 
         <div className="relative mx-auto max-w-7xl px-4 pb-20 pt-16 sm:px-6 lg:px-8 lg:pb-28 lg:pt-24">
           <div className="grid items-center gap-12 lg:grid-cols-12">
@@ -103,14 +104,14 @@ export default function LandingPage() {
                 AI-Assisted Product Validation
               </Badge>
 
-              <h1 className="text-4xl font-extrabold tracking-tight text-slate-900 sm:text-5xl lg:text-[3.4rem] lg:leading-[1.08]">
+              <h1 className="text-4xl font-extrabold tracking-tight text-text sm:text-5xl lg:text-[3.4rem] lg:leading-[1.08]">
                 Validate your product idea{' '}
-                <span className="bg-gradient-to-r from-indigo-600 to-violet-600 bg-clip-text text-transparent">
+                <span className="text-primary-text">
                   before you build it.
                 </span>
               </h1>
 
-              <p className="mt-6 max-w-xl text-base leading-relaxed text-slate-600 sm:text-lg">
+              <p className="mt-6 max-w-xl text-base leading-relaxed text-text-muted sm:text-lg">
                 Connect with real consumers to test demand, discover preferred price
                 ranges, collect structured feedback, and turn reviews into clear
                 actionable recommendations powered by Google Gemini AI.
@@ -126,13 +127,13 @@ export default function LandingPage() {
                 </Button>
               </div>
 
-              <div className="mt-9 flex flex-wrap items-center gap-x-6 gap-y-3 text-sm text-slate-500">
+              <div className="mt-9 flex flex-wrap items-center gap-x-6 gap-y-3 text-sm text-text-muted">
                 <span className="inline-flex items-center gap-2">
                   <CheckCircle2 className="h-4 w-4 text-emerald-500" />
                   Role-based Founder & Consumer access
                 </span>
                 <span className="inline-flex items-center gap-2">
-                  <ShieldCheck className="h-4 w-4 text-indigo-500" />
+                  <ShieldCheck className="h-4 w-4 text-secondary" />
                   No payments required for pre-orders
                 </span>
               </div>
@@ -140,13 +141,13 @@ export default function LandingPage() {
 
             {/* Right column — Illustrative Preview Snapshot */}
             <div className="lg:col-span-5">
-              <div className="relative rounded-3xl border border-slate-200/90 bg-white p-6 shadow-xl shadow-slate-900/5">
-                <div className="mb-4 flex items-center justify-between border-b border-slate-100 pb-4">
+              <Card className="relative rounded-3xl p-6 shadow-surface">
+                <div className="mb-4 flex items-center justify-between border-b border-border pb-4">
                   <div>
-                    <p className="text-xs font-semibold uppercase tracking-wider text-indigo-600">
+                    <p className="text-xs font-semibold uppercase tracking-wider text-primary-text">
                       Illustrative Preview
                     </p>
-                    <h2 className="mt-0.5 text-base font-bold text-slate-900">
+                    <h2 className="mt-0.5 text-base font-bold text-text">
                       Validation Snapshot
                     </h2>
                   </div>
@@ -156,32 +157,32 @@ export default function LandingPage() {
                 <div className="space-y-4">
                   {/* Mock metric row */}
                   <div className="grid grid-cols-3 gap-3">
-                    <div className="rounded-xl bg-slate-50 p-3 ring-1 ring-inset ring-slate-200/70">
-                      <p className="text-[11px] font-medium text-slate-500">Interest</p>
-                      <p className="mt-1 text-xl font-bold text-slate-900">84%</p>
+                    <div className="rounded-xl border border-border bg-surface-raised/70 p-3">
+                      <p className="text-[11px] font-medium text-text-muted">Interest</p>
+                      <p className="mt-1 text-xl font-bold text-text">84%</p>
                     </div>
-                    <div className="rounded-xl bg-slate-50 p-3 ring-1 ring-inset ring-slate-200/70">
-                      <p className="text-[11px] font-medium text-slate-500">Target Price</p>
-                      <p className="mt-1 text-xl font-bold text-slate-900">$29–39</p>
+                    <div className="rounded-xl border border-border bg-surface-raised/70 p-3">
+                      <p className="text-[11px] font-medium text-text-muted">Target Price</p>
+                      <p className="mt-1 text-xl font-bold text-text">$29–39</p>
                     </div>
-                    <div className="rounded-xl bg-slate-50 p-3 ring-1 ring-inset ring-slate-200/70">
-                      <p className="text-[11px] font-medium text-slate-500">Pre-Orders</p>
-                      <p className="mt-1 text-xl font-bold text-indigo-600">62</p>
+                    <div className="rounded-xl border border-border bg-surface-raised/70 p-3">
+                      <p className="text-[11px] font-medium text-text-muted">Pre-Orders</p>
+                      <p className="mt-1 text-xl font-bold text-secondary">62</p>
                     </div>
                   </div>
 
                   {/* Sentiment bar */}
-                  <div className="rounded-xl border border-slate-200/70 bg-slate-50/60 p-4">
-                    <div className="mb-2 flex items-center justify-between text-xs font-medium text-slate-600">
+                  <div className="rounded-xl border border-border bg-background-secondary/75 p-4">
+                    <div className="mb-2 flex items-center justify-between text-xs font-medium text-text-muted">
                       <span>Feedback Sentiment Mix</span>
-                      <span className="text-slate-400">Example</span>
+                      <span className="text-text-muted">Example</span>
                     </div>
-                    <div className="flex h-2.5 w-full overflow-hidden rounded-full bg-slate-200">
+                    <div className="flex h-2.5 w-full overflow-hidden rounded-full bg-surface-raised">
                       <div className="w-[68%] bg-emerald-500" />
                       <div className="w-[20%] bg-amber-400" />
                       <div className="w-[12%] bg-rose-400" />
                     </div>
-                    <div className="mt-2.5 flex justify-between text-[11px] text-slate-500">
+                    <div className="mt-2.5 flex justify-between text-[11px] text-text-muted">
                       <span className="inline-flex items-center gap-1.5">
                         <span className="h-2 w-2 rounded-full bg-emerald-500" />
                         Positive
@@ -198,40 +199,40 @@ export default function LandingPage() {
                   </div>
 
                   {/* AI summary box */}
-                  <div className="rounded-xl border border-indigo-200/80 bg-gradient-to-br from-indigo-50/90 to-violet-50/60 p-4">
-                    <div className="flex items-center gap-2 text-xs font-semibold text-indigo-700">
+                  <div className="rounded-xl border border-secondary/25 bg-gradient-to-br from-secondary/10 via-primary/5 to-surface-raised/70 p-4">
+                    <div className="flex items-center gap-2 text-xs font-semibold text-secondary">
                       <BrainCircuit className="h-4 w-4" />
                       AI Summary Insight (Example)
                     </div>
-                    <p className="mt-2 text-xs leading-relaxed text-slate-700">
+                    <p className="mt-2 text-xs leading-relaxed text-text">
                       Consumers appreciate the minimal design and portability. Repeated
                       requests focus on adding a travel pouch and keeping launch pricing
                       under $40.
                     </p>
                   </div>
                 </div>
-              </div>
+              </Card>
             </div>
           </div>
         </div>
       </section>
 
       {/* Capabilities Strip */}
-      <section className="border-b border-slate-200/70 bg-slate-50 py-10">
-        <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-center gap-x-10 gap-y-4 px-4 text-xs font-semibold uppercase tracking-wider text-slate-500 sm:px-6 lg:px-8">
+      <section className="border-y border-border bg-background-secondary/65 py-10">
+        <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-center gap-x-10 gap-y-4 px-4 text-xs font-semibold uppercase tracking-wider text-text-muted sm:px-6 lg:px-8">
           <span className="inline-flex items-center gap-2">
-            <Layers className="h-4 w-4 text-indigo-500" />8 Product Categories
+            <Layers className="h-4 w-4 text-primary-text" />8 Product Categories
           </span>
           <span className="inline-flex items-center gap-2">
-            <Users className="h-4 w-4 text-indigo-500" />
+            <Users className="h-4 w-4 text-secondary" />
             Founder & Consumer Roles
           </span>
           <span className="inline-flex items-center gap-2">
-            <TrendingUp className="h-4 w-4 text-indigo-500" />
+            <TrendingUp className="h-4 w-4 text-primary-text" />
             Measured Demand Analytics
           </span>
           <span className="inline-flex items-center gap-2">
-            <BrainCircuit className="h-4 w-4 text-indigo-500" />
+            <BrainCircuit className="h-4 w-4 text-secondary" />
             Google Gemini AI Insights
           </span>
         </div>
@@ -242,10 +243,10 @@ export default function LandingPage() {
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="mx-auto max-w-2xl text-center">
             <Badge tone="indigo">Platform Features</Badge>
-            <h2 className="mt-4 text-3xl font-bold tracking-tight text-slate-900 sm:text-4xl">
+            <h2 className="mt-4 text-3xl font-bold tracking-tight text-text sm:text-4xl">
               Everything you need to test demand with confidence
             </h2>
-            <p className="mt-4 text-base text-slate-600">
+            <p className="mt-4 text-base text-text-muted">
               Replace guesswork with real consumer signals, clear pricing data, and
               AI-structured improvement reports.
             </p>
@@ -256,13 +257,13 @@ export default function LandingPage() {
               const Icon = feature.icon;
               return (
                 <Card key={feature.title} hover className="p-6">
-                  <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-indigo-50 text-indigo-600 ring-1 ring-inset ring-indigo-100">
+                  <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-primary/15 text-primary-text ring-1 ring-inset ring-primary/25">
                     <Icon className="h-5 w-5" />
                   </div>
-                  <h3 className="mt-5 text-base font-semibold text-slate-900">
+                  <h3 className="mt-5 text-base font-semibold text-text">
                     {feature.title}
                   </h3>
-                  <p className="mt-2 text-sm leading-relaxed text-slate-600">
+                  <p className="mt-2 text-sm leading-relaxed text-text-muted">
                     {feature.description}
                   </p>
                 </Card>
@@ -273,12 +274,12 @@ export default function LandingPage() {
       </section>
 
       {/* Quick Process Section */}
-      <section className="border-y border-slate-200/70 bg-white py-20 lg:py-24">
+      <section className="border-y border-border bg-transparent py-20 lg:py-24">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="flex flex-col items-start justify-between gap-6 md:flex-row md:items-end">
             <div className="max-w-xl">
               <Badge tone="slate">Validation Flow</Badge>
-              <h2 className="mt-4 text-3xl font-bold tracking-tight text-slate-900 sm:text-4xl">
+              <h2 className="mt-4 text-3xl font-bold tracking-tight text-text sm:text-4xl">
                 From rough idea to launch-ready direction
               </h2>
             </div>
@@ -292,13 +293,13 @@ export default function LandingPage() {
             {steps.map((step) => (
               <div
                 key={step.number}
-                className="rounded-2xl border border-slate-200/80 bg-slate-50/70 p-6"
+                className="ui-card rounded-2xl p-6"
               >
-                <span className="text-sm font-bold text-indigo-600">{step.number}</span>
-                <h3 className="mt-3 text-base font-semibold text-slate-900">
+                <span className="text-sm font-bold text-primary-text">{step.number}</span>
+                <h3 className="mt-3 text-base font-semibold text-text">
                   {step.title}
                 </h3>
-                <p className="mt-2 text-sm leading-relaxed text-slate-600">
+                <p className="mt-2 text-sm leading-relaxed text-text-muted">
                   {step.description}
                 </p>
               </div>
@@ -312,17 +313,17 @@ export default function LandingPage() {
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="grid gap-8 lg:grid-cols-2">
             {/* Founders */}
-            <div className="relative overflow-hidden rounded-3xl bg-slate-900 p-8 text-white shadow-xl sm:p-10">
-              <div className="pointer-events-none absolute -right-12 -top-12 h-48 w-48 rounded-full bg-indigo-500/20 blur-3xl" />
-              <div className="inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-indigo-600/20 text-indigo-300 ring-1 ring-inset ring-indigo-500/30">
+            <div className="relative overflow-hidden rounded-3xl border border-primary/25 bg-gradient-to-br from-surface/95 via-background-secondary/90 to-surface-raised/85 p-8 text-text shadow-surface backdrop-blur-xl sm:p-10">
+              <div className="pointer-events-none absolute -right-12 -top-12 h-48 w-48 rounded-full bg-primary/10 blur-3xl" />
+              <div className="inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-primary/15 text-primary-text ring-1 ring-inset ring-primary/25">
                 <Rocket className="h-6 w-6" />
               </div>
-              <h3 className="mt-6 text-2xl font-bold tracking-tight">For Founders</h3>
-              <p className="mt-2 text-sm leading-relaxed text-slate-300">
+              <h3 className="mt-6 text-2xl font-bold tracking-tight text-text">For Founders</h3>
+              <p className="mt-2 text-sm leading-relaxed text-text-muted">
                 Pitch concepts early, track honest demand signals, and let Gemini AI
                 highlight what to improve before spending on production.
               </p>
-              <ul className="mt-6 space-y-3 text-sm text-slate-200">
+              <ul className="mt-6 space-y-3 text-sm text-text">
                 {[
                   'Create, edit & manage product ideas with images',
                   'Track votes, price ranges & pre-order interest',
@@ -330,7 +331,7 @@ export default function LandingPage() {
                   'Generate structured AI validation reports',
                 ].map((item) => (
                   <li key={item} className="flex items-start gap-2.5">
-                    <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-indigo-400" />
+                    <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-primary-text" />
                     <span>{item}</span>
                   </li>
                 ))}
@@ -344,18 +345,18 @@ export default function LandingPage() {
             </div>
 
             {/* Consumers */}
-            <div className="relative overflow-hidden rounded-3xl border border-slate-200 bg-white p-8 shadow-sm sm:p-10">
-              <div className="inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-indigo-50 text-indigo-600 ring-1 ring-inset ring-indigo-100">
+            <div className="relative overflow-hidden rounded-3xl border border-secondary/20 bg-gradient-to-br from-surface/90 via-background-secondary/85 to-surface-raised/80 p-8 shadow-surface backdrop-blur-xl sm:p-10">
+              <div className="inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-secondary/10 text-secondary ring-1 ring-inset ring-secondary/25">
                 <Search className="h-6 w-6" />
               </div>
-              <h3 className="mt-6 text-2xl font-bold tracking-tight text-slate-900">
+              <h3 className="mt-6 text-2xl font-bold tracking-tight text-text">
                 For Consumers
               </h3>
-              <p className="mt-2 text-sm leading-relaxed text-slate-600">
+              <p className="mt-2 text-sm leading-relaxed text-text-muted">
                 Discover upcoming products, shape the features you actually want, and
                 signal fair pricing—without buying anything upfront.
               </p>
-              <ul className="mt-6 space-y-3 text-sm text-slate-700">
+              <ul className="mt-6 space-y-3 text-sm text-text">
                 {[
                   'Browse, search & filter ideas across 8 categories',
                   'Vote on products and share honest suggestions',
@@ -380,13 +381,13 @@ export default function LandingPage() {
       </section>
 
       {/* Categories Section */}
-      <section className="border-t border-slate-200/70 bg-white py-20">
+      <section className="border-t border-border bg-transparent py-20">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="mx-auto max-w-2xl text-center">
-            <h2 className="text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl">
+            <h2 className="text-2xl font-bold tracking-tight text-text sm:text-3xl">
               Built for ideas across every category
             </h2>
-            <p className="mt-3 text-sm text-slate-600">
+            <p className="mt-3 text-sm text-text-muted">
               An extensible category system designed to grow as your platform expands.
             </p>
           </div>
@@ -394,7 +395,7 @@ export default function LandingPage() {
             {PRODUCT_CATEGORIES.map((category) => (
               <span
                 key={category}
-                className="rounded-full border border-slate-200 bg-slate-50 px-4 py-2 text-sm font-medium text-slate-700 transition-colors hover:border-indigo-200 hover:bg-indigo-50 hover:text-indigo-700"
+                className="rounded-full border border-border bg-surface-raised/65 px-4 py-2 text-sm font-medium text-text-muted transition-colors hover:border-secondary/40 hover:bg-secondary/10 hover:text-secondary"
               >
                 {category}
               </span>
@@ -406,31 +407,26 @@ export default function LandingPage() {
       {/* Bottom CTA */}
       <section className="py-20">
         <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
-          <div className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-indigo-600 via-indigo-700 to-violet-700 px-6 py-14 text-center text-white shadow-xl shadow-indigo-900/15 sm:px-12">
-            <h2 className="text-3xl font-bold tracking-tight sm:text-4xl">
-              Ready to validate smarter?
-            </h2>
-            <p className="mx-auto mt-4 max-w-xl text-base text-indigo-100">
-              Create your founder or consumer account layout today and get ready to turn
-              early feedback into stronger product launches.
-            </p>
-            <div className="mt-8 flex flex-wrap justify-center gap-3.5">
-              <Button
-                to="/register"
-                size="lg"
-                className="bg-white text-indigo-700 hover:bg-indigo-50"
-              >
-                Create free account
-                <ArrowRight className="h-4.5 w-4.5" />
-              </Button>
-              <Button
-                to="/how-it-works"
-                size="lg"
-                variant="ghost"
-                className="text-white ring-1 ring-inset ring-white/30 hover:bg-white/10 hover:text-white"
-              >
-                Learn how it works
-              </Button>
+          <div className="relative overflow-hidden rounded-3xl border border-primary/30 bg-gradient-to-br from-surface/95 via-background-secondary/90 to-surface-raised/90 px-6 py-14 text-center text-text shadow-surface backdrop-blur-xl sm:px-12">
+            <div className="pointer-events-none absolute -left-20 -top-20 h-60 w-60 rounded-full bg-primary/10 blur-3xl" />
+            <div className="pointer-events-none absolute -bottom-24 -right-16 h-64 w-64 rounded-full bg-secondary/10 blur-3xl" />
+            <div className="relative">
+              <h2 className="text-3xl font-bold tracking-tight sm:text-4xl">
+                Ready to validate smarter?
+              </h2>
+              <p className="mx-auto mt-4 max-w-xl text-base text-text-muted">
+                Create your founder or consumer account layout today and get ready to turn
+                early feedback into stronger product launches.
+              </p>
+              <div className="mt-8 flex flex-wrap justify-center gap-3.5">
+                <Button to="/register" size="lg">
+                  Create free account
+                  <ArrowRight className="h-4.5 w-4.5" />
+                </Button>
+                <Button to="/how-it-works" size="lg" variant="secondary">
+                  Learn how it works
+                </Button>
+              </div>
             </div>
           </div>
         </div>
