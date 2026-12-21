@@ -2,6 +2,7 @@ const mongoose = require("mongoose");
 const Product = require("../models/Product");
 const { verifyUploadedImage } = require("../middleware/uploadMiddleware");
 const cloudinaryService = require("../services/cloudinaryService");
+const { logDiagnostic } = require("../utils/diagnosticLogger");
 
 const PRODUCT_CATEGORIES = Product.PRODUCT_CATEGORIES;
 const PRICE_PATTERN = /^(?:0|[1-9]\d*)(?:\.\d{1,2})?$/;
@@ -132,7 +133,7 @@ const readOwnedProduct = async (req, res) => {
   return product;
 };
 
-const acceptUploadedImage = async (req, res) => {
+const acceptUploadedImage = async (req, res, operation) => {
   if (!req.file) {
     return undefined;
   }
@@ -145,10 +146,20 @@ const acceptUploadedImage = async (req, res) => {
     return null;
   }
 
-  return cloudinaryService.uploadImageBuffer(req.file.buffer);
+  try {
+    const image = await cloudinaryService.uploadImageBuffer(req.file.buffer);
+    logDiagnostic(`${operation}.cloudinary_upload.succeeded`, "succeeded");
+    return image;
+  } catch (error) {
+    logDiagnostic(`${operation}.cloudinary_upload.failed`, "failed", error);
+    if (operation === "product.update") {
+      logDiagnostic("product.update.image_replacement.failed", "failed", error);
+    }
+    throw error;
+  }
 };
 
-const forwardOperationError = async (error, uploadedImage, next) => {
+const forwardOperationError = async (error, uploadedImage, next, operation) => {
   if (!uploadedImage) {
     return next(error);
   }
@@ -156,6 +167,7 @@ const forwardOperationError = async (error, uploadedImage, next) => {
   try {
     await cloudinaryService.deleteImage(uploadedImage.publicId);
   } catch (cleanupError) {
+    logDiagnostic(`${operation}.uploaded_image_cleanup.failed`, "failed", cleanupError);
     return next(
       new AggregateError(
         [error, cleanupError],
@@ -182,20 +194,27 @@ const createProduct = async (req, res, next) => {
       });
     }
 
-    uploadedImage = await acceptUploadedImage(req, res);
+    uploadedImage = await acceptUploadedImage(req, res, "product.create");
     if (uploadedImage === null) {
       return;
     }
 
-    const product = await Product.create({
-      founder: req.user.id,
-      title: value.title,
-      description: value.description,
-      category: value.category,
-      expectedPrice: value.expectedPrice,
-      image: uploadedImage?.secureUrl || "",
-      imagePublicId: uploadedImage?.publicId || "",
-    });
+    let product;
+    try {
+      product = await Product.create({
+        founder: req.user.id,
+        title: value.title,
+        description: value.description,
+        category: value.category,
+        expectedPrice: value.expectedPrice,
+        image: uploadedImage?.secureUrl || "",
+        imagePublicId: uploadedImage?.publicId || "",
+      });
+    } catch (error) {
+      logDiagnostic("product.create.database_save.failed", "failed", error);
+      throw error;
+    }
+    logDiagnostic("product.create.database_save.succeeded", "succeeded");
     uploadedImage = null;
 
     return res.status(201).json({
@@ -203,7 +222,8 @@ const createProduct = async (req, res, next) => {
       product,
     });
   } catch (error) {
-    return forwardOperationError(error, uploadedImage, next);
+    logDiagnostic("product.create.failed", "failed", error);
+    return forwardOperationError(error, uploadedImage, next, "product.create");
   }
 };
 
@@ -262,7 +282,7 @@ const updateProduct = async (req, res, next) => {
       });
     }
 
-    uploadedImage = await acceptUploadedImage(req, res);
+    uploadedImage = await acceptUploadedImage(req, res, "product.update");
     if (uploadedImage === null) {
       return;
     }
@@ -278,14 +298,28 @@ const updateProduct = async (req, res, next) => {
       product.imagePublicId = uploadedImage.publicId;
     }
 
-    await product.save();
+    try {
+      await product.save();
+    } catch (error) {
+      logDiagnostic("product.update.database_save.failed", "failed", error);
+      if (uploadedImage) {
+        logDiagnostic("product.update.image_replacement.failed", "failed", error);
+      }
+      throw error;
+    }
+    logDiagnostic("product.update.database_save.succeeded", "succeeded");
     uploadedImage = null;
 
     if (
       previousImagePublicId &&
       previousImagePublicId !== product.imagePublicId
     ) {
-      await cloudinaryService.deleteImage(previousImagePublicId);
+      try {
+        await cloudinaryService.deleteImage(previousImagePublicId);
+      } catch (error) {
+        logDiagnostic("product.update.previous_image_cleanup.failed", "failed", error);
+        throw error;
+      }
     }
 
     return res.status(200).json({
@@ -293,7 +327,8 @@ const updateProduct = async (req, res, next) => {
       product,
     });
   } catch (error) {
-    return forwardOperationError(error, uploadedImage, next);
+    logDiagnostic("product.update.failed", "failed", error);
+    return forwardOperationError(error, uploadedImage, next, "product.update");
   }
 };
 

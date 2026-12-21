@@ -57,6 +57,23 @@ const makeResponse = () => ({
   },
 });
 
+const captureDiagnostics = async (callback) => {
+  const records = [];
+  const originalInfo = console.info;
+  const originalError = console.error;
+  console.info = (record) => records.push(JSON.parse(record));
+  console.error = (record) => records.push(JSON.parse(record));
+
+  try {
+    await callback();
+  } finally {
+    console.info = originalInfo;
+    console.error = originalError;
+  }
+
+  return records;
+};
+
 const withStubs = async (stubs, callback) => {
   const originals = {
     create: Product.create,
@@ -144,9 +161,31 @@ test("upload middleware uses memory storage and preserves upload limits", async 
     new Blob([Buffer.alloc(MAX_IMAGE_BYTES + 1)], { type: "image/png" }),
     "large.png"
   );
-  const oversized = await fetch(url, { method: "POST", body: oversizedForm });
+  let diagnostics;
+  let oversized;
+  diagnostics = await captureDiagnostics(async () => {
+    oversized = await fetch(url, { method: "POST", body: oversizedForm });
+  });
   assert.equal(oversized.status, 400);
   assert.equal((await oversized.json()).message, "Image must be 2 MB or smaller.");
+  assert.ok(
+    diagnostics.some(
+      ({ operation, status }) =>
+        operation === "product.create.request_received" && status === "received"
+    )
+  );
+  assert.ok(
+    diagnostics.some(
+      ({ operation, status }) =>
+        operation === "product.create.image_upload.started" && status === "started"
+    )
+  );
+  assert.ok(
+    diagnostics.some(
+      ({ operation, status }) =>
+        operation === "product.create.image_upload.failed" && status === "failed"
+    )
+  );
 });
 
 test("Founder product routes authenticate and authorize before image parsing", () => {
@@ -174,6 +213,7 @@ test("Founder product routes authenticate and authorize before image parsing", (
 
 test("creates a product with Cloudinary URL and keeps the response field shape", async () => {
   let createdData;
+  let diagnostics;
   await withStubs(
     {
       uploadImageBuffer: async (buffer) => {
@@ -190,8 +230,10 @@ test("creates a product with Cloudinary URL and keeps the response field shape",
     },
     async () => {
       const response = makeResponse();
-      await productController.createProduct(makeRequest(), response, (error) => {
-        throw error;
+      diagnostics = await captureDiagnostics(async () => {
+        await productController.createProduct(makeRequest(), response, (error) => {
+          throw error;
+        });
       });
 
       assert.equal(response.statusCode, 201);
@@ -204,6 +246,20 @@ test("creates a product with Cloudinary URL and keeps the response field shape",
       assert.equal(response.body.product.toJSON().imagePublicId, undefined);
       assert.equal(response.body.product.founder.toString(), founderId);
     }
+  );
+  assert.ok(
+    diagnostics.some(
+      ({ operation, status }) =>
+        operation === "product.create.cloudinary_upload.succeeded" &&
+        status === "succeeded"
+    )
+  );
+  assert.ok(
+    diagnostics.some(
+      ({ operation, status }) =>
+        operation === "product.create.database_save.succeeded" &&
+        status === "succeeded"
+    )
   );
 });
 
@@ -334,6 +390,7 @@ test("cleans up a new Cloudinary asset when product creation fails", async () =>
   const databaseError = new Error("database write failed");
   const deletedPublicIds = [];
   let forwardedError;
+  let diagnostics;
 
   await withStubs(
     {
@@ -350,16 +407,24 @@ test("cleans up a new Cloudinary asset when product creation fails", async () =>
       },
     },
     async () => {
-      await productController.createProduct(
-        makeRequest(),
-        makeResponse(),
-        (error) => {
-          forwardedError = error;
-        }
-      );
+      diagnostics = await captureDiagnostics(async () => {
+        await productController.createProduct(
+          makeRequest(),
+          makeResponse(),
+          (error) => {
+            forwardedError = error;
+          }
+        );
+      });
       assert.equal(forwardedError, databaseError);
       assert.deepEqual(deletedPublicIds, ["validiq/products/orphan"]);
     }
+  );
+  assert.ok(
+    diagnostics.some(
+      ({ operation, status }) =>
+        operation === "product.create.database_save.failed" && status === "failed"
+    )
   );
 });
 
@@ -367,6 +432,7 @@ test("cleans up a replacement asset when saving the product fails", async () => 
   const databaseError = new Error("database save failed");
   const deletedPublicIds = [];
   let forwardedError;
+  let diagnostics;
   const product = ownedProduct({
     async save() {
       throw databaseError;
@@ -386,23 +452,40 @@ test("cleans up a replacement asset when saving the product fails", async () => 
       },
     },
     async () => {
-      await productController.updateProduct(
-        makeRequest(),
-        makeResponse(),
-        (error) => {
-          forwardedError = error;
-        }
-      );
+      diagnostics = await captureDiagnostics(async () => {
+        await productController.updateProduct(
+          makeRequest(),
+          makeResponse(),
+          (error) => {
+            forwardedError = error;
+          }
+        );
+      });
       assert.equal(forwardedError, databaseError);
       assert.deepEqual(deletedPublicIds, ["validiq/products/replacement"]);
     }
   );
+  assert.ok(
+    diagnostics.some(
+      ({ operation, status }) =>
+        operation === "product.update.database_save.failed" && status === "failed"
+    )
+  );
+  assert.ok(
+    diagnostics.some(
+      ({ operation, status }) =>
+        operation === "product.update.image_replacement.failed" && status === "failed"
+    )
+  );
 });
 
 test("forwards Cloudinary upload failures without creating a product", async () => {
-  const cloudinaryError = new Error("Cloudinary upload failed.");
+  const cloudinaryError = new Error(
+    "Upload failed for private@example.com mongodb+srv://name:password@db.example/app api_key=SECRET_VALUE Bearer abc https://service.example/?token=secret"
+  );
   let createCalled = false;
   let forwardedError;
+  let diagnostics;
 
   await withStubs(
     {
@@ -414,17 +497,43 @@ test("forwards Cloudinary upload failures without creating a product", async () 
       },
     },
     async () => {
-      await productController.createProduct(
-        makeRequest(),
-        makeResponse(),
-        (error) => {
-          forwardedError = error;
-        }
-      );
+      diagnostics = await captureDiagnostics(async () => {
+        await productController.createProduct(
+          makeRequest(),
+          makeResponse(),
+          (error) => {
+            forwardedError = error;
+          }
+        );
+      });
       assert.equal(forwardedError, cloudinaryError);
       assert.equal(createCalled, false);
     }
   );
+
+  const failureLog = diagnostics.find(
+    ({ operation }) => operation === "product.create.cloudinary_upload.failed"
+  );
+  assert.ok(failureLog);
+  assert.equal(failureLog.error.name, "Error");
+  assert.match(failureLog.timestamp, /^\d{4}-\d{2}-\d{2}T/);
+  const serializedLogs = JSON.stringify(diagnostics);
+  for (const sensitiveValue of [
+    "private@example.com",
+    "name:password@db.example",
+    "SECRET_VALUE",
+    "abc",
+    "token=secret",
+  ]) {
+    assert.equal(serializedLogs.includes(sensitiveValue), false);
+  }
+
+  const response = makeResponse();
+  errorHandler(forwardedError, {}, response, () => {});
+  assert.equal(response.statusCode, 500);
+  assert.deepEqual(response.body, {
+    message: "An unexpected server error occurred.",
+  });
 });
 
 test("reports cleanup failure without hiding the original database failure", async () => {
