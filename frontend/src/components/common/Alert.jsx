@@ -2,24 +2,24 @@ import { AlertCircle, CheckCircle2, Info, AlertTriangle } from 'lucide-react';
 
 const styles = {
   info: {
-    container: 'border-indigo-200 bg-indigo-50/80 text-indigo-900',
+    container: 'border-primary/30 bg-primary/10 text-text',
     icon: Info,
-    iconColor: 'text-indigo-600',
+    iconColor: 'text-primary',
   },
   success: {
-    container: 'border-emerald-200 bg-emerald-50 text-emerald-900',
+    container: 'border-emerald-400/30 bg-emerald-400/10 text-text',
     icon: CheckCircle2,
-    iconColor: 'text-emerald-600',
+    iconColor: 'text-emerald-300',
   },
   warning: {
-    container: 'border-amber-200 bg-amber-50 text-amber-900',
+    container: 'border-amber-300/35 bg-amber-300/10 text-text',
     icon: AlertTriangle,
-    iconColor: 'text-amber-600',
+    iconColor: 'text-amber-200',
   },
   error: {
-    container: 'border-rose-200 bg-rose-50 text-rose-900',
+    container: 'border-secondary/35 bg-secondary/10 text-text',
     icon: AlertCircle,
-    iconColor: 'text-rose-600',
+    iconColor: 'text-secondary',
   },
 };
 
@@ -30,7 +30,7 @@ export default function Alert({ type = 'info', title, children, className = '' }
   return (
     <div
       role="alert"
-      className={`flex gap-3 rounded-xl border p-4 text-sm ${variant.container} ${className}`}
+      className={`flex gap-3 rounded-xl border p-4 text-sm shadow-sm shadow-black/10 ${variant.container} ${className}`}
     >
       <Icon className={`mt-0.5 h-5 w-5 shrink-0 ${variant.iconColor}`} />
       <div className="space-y-1">

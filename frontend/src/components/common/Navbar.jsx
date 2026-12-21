@@ -25,12 +25,14 @@ export default function Navbar() {
   };
 
   const linkClass = ({ isActive }) =>
-    `text-sm font-medium transition-colors ${
-      isActive ? 'text-indigo-600' : 'text-slate-600 hover:text-slate-900'
+    `rounded-md px-2 py-2 text-sm font-medium transition-colors ${
+      isActive
+        ? 'text-primary-text'
+        : 'text-text-muted hover:bg-secondary/10 hover:text-secondary'
     }`;
 
   return (
-    <header className="sticky top-0 z-40 border-b border-slate-200/70 bg-white/85 backdrop-blur-md">
+    <header className="sticky top-0 z-40 border-b border-border bg-background/80 shadow-sm shadow-black/20 backdrop-blur-xl">
       <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
         <Logo />
 
@@ -41,7 +43,7 @@ export default function Navbar() {
               <a
                 key={link.label}
                 href={link.to}
-                className="text-sm font-medium text-slate-600 transition-colors hover:text-slate-900"
+                className="rounded-md px-2 py-2 text-sm font-medium text-text-muted transition-colors hover:bg-secondary/10 hover:text-secondary"
               >
                 {link.label}
               </a>
@@ -57,7 +59,7 @@ export default function Navbar() {
         <div className="hidden items-center gap-3 md:flex">
           {isAuthenticated ? (
             <>
-              <span className="max-w-[140px] truncate text-sm font-medium text-slate-600">
+              <span className="max-w-[140px] truncate text-sm font-medium text-text-muted">
                 {user?.name}
               </span>
               <Button variant="secondary" size="sm" to={dashboardPath}>
@@ -88,7 +90,7 @@ export default function Navbar() {
           onClick={() => setMobileOpen((prev) => !prev)}
           aria-label="Toggle navigation menu"
           aria-expanded={mobileOpen}
-          className="inline-flex items-center justify-center rounded-lg p-2 text-slate-600 hover:bg-slate-100 hover:text-slate-900 md:hidden"
+          className="inline-flex min-h-11 min-w-11 items-center justify-center rounded-lg p-2 text-text-muted transition-colors hover:bg-secondary/10 hover:text-secondary focus-visible:ring-2 focus-visible:ring-focus md:hidden"
         >
           {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
         </button>
@@ -96,7 +98,7 @@ export default function Navbar() {
 
       {/* Mobile menu panel */}
       {mobileOpen && (
-        <div className="border-t border-slate-200 bg-white px-4 pb-5 pt-3 shadow-lg md:hidden">
+        <div className="border-t border-border bg-surface-raised/95 px-4 pb-5 pt-3 shadow-lg shadow-black/30 backdrop-blur-xl md:hidden">
           <nav className="flex flex-col gap-1">
             {navLinks.map((link) =>
               link.to.includes('#') ? (
@@ -104,7 +106,7 @@ export default function Navbar() {
                   key={link.label}
                   href={link.to}
                   onClick={() => setMobileOpen(false)}
-                  className="rounded-lg px-3 py-2.5 text-sm font-medium text-slate-700 hover:bg-slate-50"
+                  className="flex min-h-11 items-center rounded-lg px-3 py-2.5 text-sm font-medium text-text-muted transition-colors hover:bg-secondary/10 hover:text-secondary"
                 >
                   {link.label}
                 </a>
@@ -115,10 +117,10 @@ export default function Navbar() {
                   end
                   onClick={() => setMobileOpen(false)}
                   className={({ isActive }) =>
-                    `rounded-lg px-3 py-2.5 text-sm font-medium ${
+                    `flex min-h-11 items-center rounded-lg px-3 py-2.5 text-sm font-medium ${
                       isActive
-                        ? 'bg-indigo-50 text-indigo-700'
-                        : 'text-slate-700 hover:bg-slate-50'
+                        ? 'bg-primary/15 text-primary-text'
+                        : 'text-text-muted hover:bg-secondary/10 hover:text-secondary'
                     }`
                   }
                 >
@@ -127,12 +129,12 @@ export default function Navbar() {
               )
             )}
           </nav>
-          <div className="mt-4 flex flex-col gap-2 border-t border-slate-100 pt-4">
+          <div className="mt-4 flex flex-col gap-2 border-t border-border pt-4">
             {isAuthenticated ? (
               <>
-                <div className="px-3 pb-1 text-xs font-medium text-slate-500">
-                  Signed in as <span className="text-slate-800">{user?.name}</span>{' '}
-                  (<span className="capitalize">{user?.role}</span>)
+                <div className="px-3 pb-1 text-xs font-medium text-text-muted">
+                  Signed in as <span className="text-text">{user?.name}</span>{' '}
+                  (<span className="capitalize text-text">{user?.role}</span>)
                 </div>
                 <Button
                   variant="secondary"

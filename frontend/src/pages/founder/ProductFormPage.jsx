@@ -80,11 +80,11 @@ export default function ProductFormPage() {
   return (
     <div className="mx-auto max-w-3xl px-4 py-10 sm:px-6 lg:px-8">
       <div className="mb-6">
-        <p className="text-sm font-semibold text-indigo-600">Founder workspace</p>
-        <h1 className="mt-1 text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl">
+        <p className="text-sm font-semibold text-primary-text">Founder workspace</p>
+        <h1 className="mt-1 text-2xl font-bold tracking-tight text-text sm:text-3xl">
           {isEdit ? 'Edit product idea' : 'New product idea'}
         </h1>
-        <p className="mt-2 text-sm text-slate-600">
+        <p className="mt-2 text-sm text-text-muted">
           {isEdit
             ? 'Update the details buyers will eventually review. Leave the image unchanged to keep the current one.'
             : 'Describe the idea you want to validate. An image is helpful, but you can add one later.'}
@@ -107,7 +107,7 @@ export default function ProductFormPage() {
       {!loadingProduct && !loadError && (
         <Card className="p-6 sm:p-8">
           {isEdit && product && (
-            <p className="mb-5 text-xs font-medium text-slate-500">
+            <p className="mb-5 text-xs font-medium text-text-muted">
               Created {formatDate(product.createdAt)}
               {product.updatedAt ? ` · Updated ${formatDate(product.updatedAt)}` : ''}
             </p>

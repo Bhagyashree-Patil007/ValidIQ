@@ -2,7 +2,7 @@ import { PRODUCT_CATEGORIES } from '../../../utils/constants.js';
 import Button from '../../common/Button.jsx';
 
 const fieldClassName =
-  'mt-1.5 w-full rounded-xl border border-slate-300 bg-white px-3 py-2.5 text-sm text-slate-800 shadow-xs outline-none transition focus:border-indigo-500 focus:ring-2 focus:ring-indigo-100';
+  'ui-input mt-1.5 w-full text-sm';
 
 export default function AnalyticsFilters({
   filters,
@@ -23,7 +23,7 @@ export default function AnalyticsFilters({
       className="space-y-4"
     >
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-6">
-        <label className="text-sm font-medium text-slate-700">
+        <label className="text-sm font-medium text-text">
           Product
           <select
             className={fieldClassName}
@@ -40,7 +40,7 @@ export default function AnalyticsFilters({
           </select>
         </label>
 
-        <label className="text-sm font-medium text-slate-700">
+        <label className="text-sm font-medium text-text">
           Category
           <select
             className={fieldClassName}
@@ -56,7 +56,7 @@ export default function AnalyticsFilters({
           </select>
         </label>
 
-        <label className="text-sm font-medium text-slate-700">
+        <label className="text-sm font-medium text-text">
           From (UTC)
           <input
             className={fieldClassName}
@@ -66,7 +66,7 @@ export default function AnalyticsFilters({
           />
         </label>
 
-        <label className="text-sm font-medium text-slate-700">
+        <label className="text-sm font-medium text-text">
           To (UTC)
           <input
             className={fieldClassName}
@@ -76,7 +76,7 @@ export default function AnalyticsFilters({
           />
         </label>
 
-        <label className="text-sm font-medium text-slate-700">
+        <label className="text-sm font-medium text-text">
           Trend interval
           <select
             className={fieldClassName}
@@ -107,12 +107,12 @@ export default function AnalyticsFilters({
 
       <div className="min-h-5">
         {rangeError && (
-          <p role="alert" className="text-sm font-medium text-rose-700">
+          <p role="alert" className="text-sm font-medium text-secondary">
             {rangeError}
           </p>
         )}
         {!rangeError && (
-          <p className="text-xs text-slate-500">
+          <p className="text-xs text-text-muted">
             Activity date ranges are limited to 12 calendar months. Without date
             filters, totals cover all time and trends show the latest 12 months.
           </p>

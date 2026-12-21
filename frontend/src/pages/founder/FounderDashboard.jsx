@@ -46,7 +46,7 @@ function ProductImage({ product }) {
 
   if (!imageUrl || broken) {
     return (
-      <div className="flex h-40 items-center justify-center bg-slate-100 text-slate-400">
+      <div className="flex h-40 items-center justify-center bg-surface-raised text-text-muted">
         <ImageOff className="h-7 w-7" />
       </div>
     );
@@ -126,21 +126,21 @@ export default function FounderDashboard() {
 
   return (
     <div className="mx-auto max-w-6xl px-4 py-10 sm:px-6 lg:px-8">
-      <div className="relative overflow-hidden rounded-3xl bg-slate-900 p-7 text-white shadow-xl sm:p-9">
-        <div className="pointer-events-none absolute -right-14 -top-14 h-56 w-56 rounded-full bg-indigo-500/20 blur-3xl" />
+      <div className="relative overflow-hidden rounded-3xl border border-border bg-gradient-to-br from-surface/95 via-background-secondary/90 to-surface-raised/85 p-7 text-text shadow-surface backdrop-blur-xl sm:p-9">
+        <div className="pointer-events-none absolute -right-14 -top-14 h-56 w-56 rounded-full bg-primary/10 blur-3xl" />
         <div className="relative flex flex-col justify-between gap-6 md:flex-row md:items-center">
           <div>
             <div className="flex flex-wrap items-center gap-2.5">
               <Badge
                 tone="indigo"
-                className="bg-indigo-500/20 text-indigo-200 ring-indigo-400/30"
+                className="bg-primary/15 text-sky-200 ring-primary/30"
               >
                 <Rocket className="h-3.5 w-3.5" />
                 Founder Workspace
               </Badge>
               <Badge
                 tone="emerald"
-                className="bg-emerald-500/15 text-emerald-200 ring-emerald-400/30"
+                className="bg-emerald-500/10 text-emerald-200 ring-emerald-400/25"
               >
                 <ShieldCheck className="h-3.5 w-3.5" />
                 Authenticated
@@ -149,9 +149,9 @@ export default function FounderDashboard() {
             <h1 className="mt-4 text-2xl font-bold tracking-tight sm:text-3xl">
               Welcome, {user?.name}
             </h1>
-            <p className="mt-1.5 text-sm text-slate-300">
-              Signed in as <span className="font-medium text-white">{user?.email}</span> · Role:{' '}
-              <span className="font-semibold capitalize text-indigo-300">{user?.role}</span>
+            <p className="mt-1.5 text-sm text-text-muted">
+              Signed in as <span className="font-medium text-text">{user?.email}</span> · Role:{' '}
+              <span className="font-semibold capitalize text-primary-text">{user?.role}</span>
             </p>
           </div>
 
@@ -167,7 +167,7 @@ export default function FounderDashboard() {
             <button
               type="button"
               onClick={handleLogout}
-              className="inline-flex cursor-pointer items-center justify-center gap-2 rounded-xl border border-slate-700 bg-slate-800 px-4.5 py-2.5 text-sm font-semibold text-white shadow-xs transition-all duration-150 hover:border-slate-500 hover:bg-slate-700 focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-400 focus-visible:ring-offset-2 focus-visible:ring-offset-slate-900"
+              className="inline-flex min-h-11 cursor-pointer items-center justify-center gap-2 rounded-xl border border-border-strong bg-surface-raised px-4.5 py-2.5 text-sm font-semibold text-text shadow-xs transition-colors hover:border-secondary/45 hover:bg-secondary/5 focus:outline-none focus-visible:ring-2 focus-visible:ring-focus focus-visible:ring-offset-2 focus-visible:ring-offset-background"
             >
               <LogOut className="h-4 w-4" />
               Log out
@@ -194,8 +194,8 @@ export default function FounderDashboard() {
       <section className="mt-8">
         <div className="flex items-end justify-between gap-4">
           <div>
-            <h2 className="text-lg font-semibold text-slate-900">My products</h2>
-            <p className="mt-1 text-sm text-slate-600">
+            <h2 className="text-lg font-semibold text-text">My products</h2>
+            <p className="mt-1 text-sm text-text-muted">
               Only ideas you create appear here. Other founders cannot edit or delete them.
             </p>
           </div>
@@ -236,14 +236,14 @@ export default function FounderDashboard() {
                 <div className="flex flex-1 flex-col p-5">
                   <div className="flex flex-col items-start gap-2">
                     <Badge tone="slate">{product.category}</Badge>
-                    <h3 className="line-clamp-2 text-base font-semibold text-slate-900">
+                    <h3 className="line-clamp-2 text-base font-semibold text-text">
                       {product.title}
                     </h3>
                   </div>
-                  <p className="mt-3 text-lg font-bold text-indigo-700">
+                  <p className="mt-3 text-lg font-bold text-primary-text">
                     {formatCurrency(product.expectedPrice)}
                   </p>
-                  <p className="mt-1 text-xs text-slate-500">
+                  <p className="mt-1 text-xs text-text-muted">
                     Updated {formatDate(product.updatedAt)}
                   </p>
                   <div className="mt-4 flex gap-2">
@@ -286,20 +286,20 @@ export default function FounderDashboard() {
       </section>
 
       <div className="mt-10">
-        <h2 className="text-lg font-semibold text-slate-900">Coming next</h2>
+        <h2 className="text-lg font-semibold text-text">Coming next</h2>
         <div className="mt-4 grid gap-5 md:grid-cols-2">
           {upcomingModules.map((mod) => {
             const Icon = mod.icon;
             return (
               <Card key={mod.title} className="p-6">
                 <div className="flex items-center justify-between">
-                  <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-indigo-50 text-indigo-600 ring-1 ring-inset ring-indigo-100">
+                  <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-primary/15 text-primary ring-1 ring-inset ring-primary/25">
                     <Icon className="h-5 w-5" />
                   </div>
                   <Badge tone="slate">{mod.phase}</Badge>
                 </div>
-                <h3 className="mt-4 text-base font-semibold text-slate-900">{mod.title}</h3>
-                <p className="mt-1.5 text-sm leading-relaxed text-slate-600">{mod.description}</p>
+                <h3 className="mt-4 text-base font-semibold text-text">{mod.title}</h3>
+                <p className="mt-1.5 text-sm leading-relaxed text-text-muted">{mod.description}</p>
               </Card>
             );
           })}
@@ -307,18 +307,18 @@ export default function FounderDashboard() {
       </div>
 
       {pendingDelete && (
-        <div className="fixed inset-0 z-50 flex items-end justify-center bg-slate-900/50 p-4 sm:items-center">
+        <div className="fixed inset-0 z-50 flex items-end justify-center bg-black/70 p-4 backdrop-blur-sm sm:items-center">
           <div
             role="dialog"
             aria-modal="true"
             aria-labelledby="delete-product-title"
-            className="w-full max-w-md rounded-2xl bg-white p-6 shadow-xl"
+            className="ui-card w-full max-w-md rounded-2xl p-6"
           >
-            <h2 id="delete-product-title" className="text-lg font-semibold text-slate-900">
+            <h2 id="delete-product-title" className="text-lg font-semibold text-text">
               Delete this product?
             </h2>
-            <p className="mt-2 text-sm leading-relaxed text-slate-600">
-              <span className="font-medium text-slate-900">{pendingDelete.title}</span> will be
+            <p className="mt-2 text-sm leading-relaxed text-text-muted">
+              <span className="font-medium text-text">{pendingDelete.title}</span> will be
               removed from your account, including its image. This cannot be undone.
             </p>
             <div className="mt-6 flex flex-col-reverse gap-2 sm:flex-row sm:justify-end">

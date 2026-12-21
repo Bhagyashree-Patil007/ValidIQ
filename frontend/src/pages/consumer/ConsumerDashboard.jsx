@@ -110,16 +110,16 @@ export default function ConsumerDashboard() {
 
   return (
     <div className="mx-auto max-w-6xl px-4 py-8 sm:px-6 sm:py-10 lg:px-8">
-      <div className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-indigo-600 via-indigo-700 to-violet-700 p-6 text-white shadow-xl shadow-indigo-900/15 sm:p-9">
-        <div className="pointer-events-none absolute -right-14 -top-14 h-56 w-56 rounded-full bg-white/10 blur-3xl" />
+      <div className="relative overflow-hidden rounded-3xl border border-border bg-gradient-to-br from-surface/95 via-background-secondary/90 to-surface-raised/85 p-6 text-text shadow-surface backdrop-blur-xl sm:p-9">
+        <div className="pointer-events-none absolute -right-14 -top-14 h-56 w-56 rounded-full bg-primary/10 blur-3xl" />
         <div className="relative flex flex-col justify-between gap-6 md:flex-row md:items-center">
           <div>
             <div className="flex flex-wrap items-center gap-2.5">
-              <Badge tone="indigo" className="bg-white/15 text-white ring-white/25">
+              <Badge tone="indigo" className="bg-primary/15 text-sky-200 ring-primary/30">
                 <Users className="h-3.5 w-3.5" />
                 Consumer Workspace
               </Badge>
-              <Badge tone="emerald" className="bg-emerald-400/20 text-emerald-100 ring-emerald-300/30">
+              <Badge tone="emerald" className="bg-emerald-500/10 text-emerald-200 ring-emerald-400/25">
                 <ShieldCheck className="h-3.5 w-3.5" />
                 Authenticated
               </Badge>
@@ -127,7 +127,7 @@ export default function ConsumerDashboard() {
             <h1 className="mt-4 text-2xl font-bold tracking-tight sm:text-3xl">
               Welcome, {user?.name}
             </h1>
-            <p className="mt-1.5 text-sm text-indigo-100">
+            <p className="mt-1.5 text-sm text-text-muted">
               Explore early product ideas and discover what founders are building.
             </p>
           </div>
@@ -135,7 +135,7 @@ export default function ConsumerDashboard() {
           <button
             type="button"
             onClick={handleLogout}
-            className="inline-flex cursor-pointer items-center justify-center gap-2 self-start rounded-xl border border-white/30 bg-white/15 px-4.5 py-2.5 text-sm font-semibold text-white shadow-xs transition-all duration-150 hover:border-white/50 hover:bg-white/25 focus:outline-none focus-visible:ring-2 focus-visible:ring-white/60 focus-visible:ring-offset-2 focus-visible:ring-offset-indigo-700 md:self-auto"
+            className="inline-flex min-h-11 cursor-pointer items-center justify-center gap-2 self-start rounded-xl border border-border-strong bg-surface-raised px-4.5 py-2.5 text-sm font-semibold text-text shadow-xs transition-colors hover:border-secondary/45 hover:bg-secondary/5 focus:outline-none focus-visible:ring-2 focus-visible:ring-focus focus-visible:ring-offset-2 focus-visible:ring-offset-background md:self-auto"
           >
             <LogOut className="h-4 w-4" />
             Log out
@@ -146,25 +146,25 @@ export default function ConsumerDashboard() {
       <section className="mt-8" aria-labelledby="product-discovery-title">
         <div className="flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
           <div>
-            <p className="text-sm font-semibold text-indigo-600">Discover</p>
+            <p className="text-sm font-semibold text-primary-text">Discover</p>
             <h2
               id="product-discovery-title"
-              className="mt-1 text-xl font-bold tracking-tight text-slate-900 sm:text-2xl"
+              className="mt-1 text-xl font-bold tracking-tight text-text sm:text-2xl"
             >
               Product ideas
             </h2>
-            <p className="mt-1 text-sm text-slate-600">
+            <p className="mt-1 text-sm text-text-muted">
               Search concepts by name or description, or browse by category.
             </p>
           </div>
           {pagination && !loading && !loadError && (
-            <p className="text-sm text-slate-500" aria-live="polite">
+            <p className="text-sm text-text-muted" aria-live="polite">
               {pagination.total} {pagination.total === 1 ? 'idea' : 'ideas'}
             </p>
           )}
         </div>
 
-        <div className="mt-5 grid gap-3 rounded-2xl border border-slate-200/80 bg-white p-4 shadow-xs sm:grid-cols-[minmax(0,1fr)_minmax(13rem,0.45fr)] sm:p-5">
+        <div className="ui-card mt-5 grid gap-3 p-4 sm:grid-cols-[minmax(0,1fr)_minmax(13rem,0.45fr)] sm:p-5">
           <Input
             id="product-search"
             name="search"
@@ -178,7 +178,7 @@ export default function ConsumerDashboard() {
             autoComplete="off"
           />
           <div className="space-y-1.5">
-            <label htmlFor="product-category-filter" className="block text-sm font-medium text-slate-700">
+            <label htmlFor="product-category-filter" className="block text-sm font-medium text-text">
               Category
             </label>
             <select
@@ -189,7 +189,7 @@ export default function ConsumerDashboard() {
                 setCategory(event.target.value);
                 setPage(1);
               }}
-              className="block w-full rounded-xl border border-slate-200 bg-white px-3.5 py-2.5 text-sm text-slate-900 shadow-xs transition-colors focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-500/20"
+              className="ui-input block w-full text-sm shadow-xs"
             >
               <option value="">All categories</option>
               {PRODUCT_CATEGORIES.map((item) => (
@@ -249,7 +249,7 @@ export default function ConsumerDashboard() {
                 className="mt-7 flex flex-col items-center justify-between gap-3 sm:flex-row"
                 aria-label="Product result pages"
               >
-                <p className="text-sm text-slate-500">
+                <p className="text-sm text-text-muted">
                   Page {pagination.page} of {pagination.pages}
                 </p>
                 <div className="flex gap-2">

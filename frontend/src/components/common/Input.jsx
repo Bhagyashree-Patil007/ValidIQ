@@ -10,33 +10,42 @@ export default function Input({
   return (
     <div className="space-y-1.5">
       {label && (
-        <label
-          htmlFor={id}
-          className="block text-sm font-medium text-slate-700"
-        >
+        <label htmlFor={id} className="block text-sm font-medium text-text">
           {label}
         </label>
       )}
       <div className="relative">
         {Icon && (
-          <span className="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-3.5 text-slate-400">
+          <span className="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-3.5 text-text-muted">
             <Icon className="h-4 w-4" />
           </span>
         )}
         <input
           id={id}
-          className={`block w-full rounded-xl border bg-white py-2.5 text-sm text-slate-900 placeholder:text-slate-400 shadow-xs transition-colors focus:outline-none focus:ring-2 ${
+          className={`ui-input block w-full text-sm shadow-xs ${
             Icon ? 'pl-10 pr-3.5' : 'px-3.5'
-          } ${
-            error
-              ? 'border-rose-300 focus:border-rose-500 focus:ring-rose-500/20'
-              : 'border-slate-200 focus:border-indigo-500 focus:ring-indigo-500/20'
-          } ${className}`}
+          } ${error ? 'border-secondary/70 focus-visible:border-secondary' : ''} ${className}`}
           {...props}
+          aria-invalid={error ? 'true' : props['aria-invalid']}
+          aria-describedby={
+            error && id
+              ? `${id}-error`
+              : hint && id
+                ? `${id}-hint`
+                : props['aria-describedby']
+          }
         />
       </div>
-      {error && <p className="text-xs font-medium text-rose-600">{error}</p>}
-      {!error && hint && <p className="text-xs text-slate-500">{hint}</p>}
+      {error && (
+        <p id={id ? `${id}-error` : undefined} className="text-xs font-medium text-secondary">
+          {error}
+        </p>
+      )}
+      {!error && hint && (
+        <p id={id ? `${id}-hint` : undefined} className="text-xs text-text-muted">
+          {hint}
+        </p>
+      )}
     </div>
   );
 }

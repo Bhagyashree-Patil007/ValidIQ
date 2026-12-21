@@ -2,14 +2,10 @@ import { forwardRef } from 'react';
 import { Link } from 'react-router-dom';
 
 const variantStyles = {
-  primary:
-    'bg-indigo-600 text-white shadow-sm shadow-indigo-600/20 hover:bg-indigo-700 focus-visible:ring-indigo-500',
-  secondary:
-    'bg-white text-slate-800 border border-slate-200 shadow-xs hover:bg-slate-50 hover:border-slate-300 focus-visible:ring-slate-400',
-  ghost:
-    'text-slate-700 hover:text-indigo-700 hover:bg-indigo-50 focus-visible:ring-indigo-400',
-  danger:
-    'bg-rose-600 text-white hover:bg-rose-700 focus-visible:ring-rose-500',
+  primary: 'ui-button-primary',
+  secondary: 'ui-button-secondary',
+  ghost: 'ui-button-ghost',
+  danger: 'ui-button-danger',
 };
 
 const sizeStyles = {
@@ -32,9 +28,7 @@ const Button = forwardRef(function Button(
   ref
 ) {
   const classes = [
-    'inline-flex items-center justify-center font-semibold transition-all duration-150',
-    'focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-2',
-    'disabled:opacity-60 disabled:cursor-not-allowed cursor-pointer',
+    'ui-button focus-visible:ring-2 focus-visible:ring-focus focus-visible:ring-offset-2 focus-visible:ring-offset-background',
     variantStyles[variant] || variantStyles.primary,
     sizeStyles[size] || sizeStyles.md,
     className,
