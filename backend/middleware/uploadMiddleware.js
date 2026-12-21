@@ -1,5 +1,6 @@
 const path = require("path");
 const multer = require("multer");
+const { logDiagnostic } = require("../utils/diagnosticLogger");
 
 const MAX_IMAGE_BYTES = 2 * 1024 * 1024;
 
@@ -61,6 +62,10 @@ function uploadErrorMessage(error) {
 }
 
 const uploadProductImage = (req, res, next) => {
+  const operation =
+    req.method === "POST" ? "product.create" : "product.update";
+  logDiagnostic(`${operation}.request_received`, "received");
+
   const contentType = req.headers["content-type"] || "";
 
   if (!contentType.toLowerCase().includes("multipart/form-data")) {
@@ -68,12 +73,15 @@ const uploadProductImage = (req, res, next) => {
     return;
   }
 
+  logDiagnostic(`${operation}.image_upload.started`, "started");
+
   upload.single("image")(req, res, (error) => {
     if (!error) {
       next();
       return;
     }
 
+    logDiagnostic(`${operation}.image_upload.failed`, "failed", error);
     error.statusCode = error.statusCode || 400;
     error.message = uploadErrorMessage(error);
     next(error);
