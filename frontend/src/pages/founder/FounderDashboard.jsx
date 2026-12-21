@@ -2,13 +2,13 @@ import { useCallback, useEffect, useState } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
 import {
   BarChart3,
-  BrainCircuit,
   ImageOff,
   LogOut,
   MessageSquareText,
   PackagePlus,
   Pencil,
   Rocket,
+  Search,
   ShieldCheck,
   Trash2,
 } from 'lucide-react';
@@ -26,17 +26,15 @@ import { formatCurrency, formatDate } from '../../utils/formatters.js';
 const upcomingModules = [
   {
     icon: BarChart3,
-    phase: 'Phase 7',
     title: 'Pricing & Pre-Order Interest',
     description:
       'Future price preference and purchase-interest signals from consumers.',
   },
   {
-    icon: BrainCircuit,
-    phase: 'Phase 9',
-    title: 'Gemini AI Reports',
+    icon: Search,
+    title: 'Competitor Analysis',
     description:
-      'Generate structured sentiment analysis and product improvement suggestions.',
+      'Compare similar products, understand competitor pricing, and identify market opportunities.',
   },
 ];
 
@@ -286,17 +284,14 @@ export default function FounderDashboard() {
       </section>
 
       <div className="mt-10">
-        <h2 className="text-lg font-semibold text-text">Coming next</h2>
+        <h2 className="text-lg font-semibold text-text">Future Enhancements</h2>
         <div className="mt-4 grid gap-5 md:grid-cols-2">
           {upcomingModules.map((mod) => {
             const Icon = mod.icon;
             return (
               <Card key={mod.title} className="p-6">
-                <div className="flex items-center justify-between">
-                  <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-primary/15 text-primary ring-1 ring-inset ring-primary/25">
-                    <Icon className="h-5 w-5" />
-                  </div>
-                  <Badge tone="slate">{mod.phase}</Badge>
+                <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-primary/15 text-primary ring-1 ring-inset ring-primary/25">
+                  <Icon className="h-5 w-5" />
                 </div>
                 <h3 className="mt-4 text-base font-semibold text-text">{mod.title}</h3>
                 <p className="mt-1.5 text-sm leading-relaxed text-text-muted">{mod.description}</p>
