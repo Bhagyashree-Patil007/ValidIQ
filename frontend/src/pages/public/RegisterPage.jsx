@@ -125,10 +125,10 @@ export default function RegisterPage() {
       <div className="w-full max-w-lg">
         <div className="mb-8 flex flex-col items-center text-center">
           <Logo />
-          <h1 className="mt-6 text-2xl font-bold tracking-tight text-slate-900">
+          <h1 className="mt-6 text-2xl font-bold tracking-tight text-text">
             Create your account
           </h1>
-          <p className="mt-1.5 text-sm text-slate-600">
+          <p className="mt-1.5 text-sm text-text-muted">
             Choose whether you&apos;re validating ideas or helping shape them.
           </p>
         </div>
@@ -143,7 +143,7 @@ export default function RegisterPage() {
 
             {/* Role selection */}
             <div className="space-y-2">
-              <span className="block text-sm font-medium text-slate-700">
+              <span className="block text-sm font-medium text-text">
                 I want to join as a
               </span>
               <div className="grid grid-cols-2 gap-3">
@@ -170,25 +170,21 @@ export default function RegisterPage() {
                       aria-pressed={active}
                       disabled={submitting}
                       onClick={() => handleRoleChange(option.value)}
-                      className={`flex flex-col items-start rounded-xl border p-3.5 text-left transition-all cursor-pointer disabled:opacity-60 ${
+                      className={`flex flex-col items-start rounded-xl border p-3.5 text-left transition-all cursor-pointer focus-visible:ring-2 focus-visible:ring-focus focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:cursor-not-allowed disabled:opacity-60 ${
                         active
-                          ? 'border-indigo-500 bg-indigo-50/70 ring-2 ring-indigo-500/20'
-                          : 'border-slate-200 bg-white hover:border-slate-300'
+                          ? 'border-primary/70 bg-primary/15 ring-2 ring-primary/20'
+                          : 'border-border bg-surface-raised/65 hover:border-secondary/45 hover:bg-secondary/5'
                       }`}
                     >
                       <Icon
                         className={`h-5 w-5 ${
-                          active ? 'text-indigo-600' : 'text-slate-400'
+                          active ? 'text-primary' : 'text-text-muted'
                         }`}
                       />
-                      <span
-                        className={`mt-2 text-sm font-semibold ${
-                          active ? 'text-indigo-900' : 'text-slate-800'
-                        }`}
-                      >
+                      <span className="mt-2 text-sm font-semibold text-text">
                         {option.label}
                       </span>
-                      <span className="text-xs text-slate-500">{option.desc}</span>
+                      <span className="text-xs text-text-muted">{option.desc}</span>
                     </button>
                   );
                 })}
@@ -267,11 +263,11 @@ export default function RegisterPage() {
             </Button>
           </form>
 
-          <p className="mt-6 text-center text-sm text-slate-600">
+          <p className="mt-6 text-center text-sm text-text-muted">
             Already have an account?{' '}
             <Link
               to="/login"
-              className="font-semibold text-indigo-600 hover:text-indigo-700"
+              className="font-semibold text-primary-text transition-colors hover:text-secondary"
             >
               Log in
             </Link>

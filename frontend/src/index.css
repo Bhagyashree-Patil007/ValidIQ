@@ -1,15 +1,39 @@
 @import "tailwindcss";
 
-@theme {
+@theme inline {
   --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-  --color-brand-50: #eef2ff;
-  --color-brand-100: #e0e7ff;
-  --color-brand-200: #c7d2fe;
-  --color-brand-500: #6366f1;
-  --color-brand-600: #4f46e5;
-  --color-brand-700: #4338ca;
-  --color-brand-800: #3730a3;
-  --color-brand-900: #312e81;
+  --color-background: var(--background);
+  --color-background-secondary: var(--background-secondary);
+  --color-surface: var(--surface);
+  --color-surface-raised: var(--surface-raised);
+  --color-primary: var(--primary);
+  --color-primary-text: var(--primary-text);
+  --color-secondary: var(--secondary);
+  --color-text: var(--text);
+  --color-text-muted: var(--text-muted);
+  --color-border: var(--border);
+  --color-hover: var(--hover);
+  --color-focus: var(--focus);
+}
+
+:root {
+  color-scheme: dark;
+  --background: #0A0A0A;
+  --background-secondary: #101318;
+  --surface: #15191F;
+  --surface-raised: #1B2028;
+  --primary: #007BA7;
+  --primary-text: #008EBC;
+  --secondary: #FF2D95;
+  --text: #F5F7FA;
+  --text-muted: #A6B0BE;
+  --border: rgb(166 176 190 / 20%);
+  --border-strong: rgb(166 176 190 / 34%);
+  --shadow-surface: 0 16px 40px rgb(0 0 0 / 28%);
+  --glow-primary: 0 0 16px rgb(0 123 167 / 16%);
+  --glow-secondary: 0 0 14px rgb(255 45 149 / 12%);
+  --focus: #39B8E5;
+  --hover: #202832;
 }
 
 @layer base {
@@ -19,7 +43,188 @@
   }
 
   body {
-    @apply bg-slate-50 text-slate-900 antialiased;
+    @apply antialiased;
+    background-color: var(--background);
+    color: var(--text);
+  }
+
+  #root {
+    min-height: 100vh;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--focus);
+    outline-offset: 3px;
+    box-shadow: 0 0 0 4px rgb(57 184 229 / 18%);
+  }
+
+  ::selection {
+    color: var(--text);
+    background-color: rgb(0 123 167 / 55%);
+  }
+}
+
+@layer components {
+  .ui-card {
+    border: 1px solid var(--border);
+    border-radius: 1rem;
+    background-color: color-mix(in srgb, var(--surface) 92%, transparent);
+    box-shadow: var(--shadow-surface);
+    backdrop-filter: blur(16px);
+  }
+
+  .ui-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    border: 1px solid transparent;
+    border-radius: 0.75rem;
+    padding: 0.625rem 1rem;
+    cursor: pointer;
+    font-weight: 600;
+    text-decoration: none;
+    transition: background-color 160ms ease, border-color 160ms ease, box-shadow 160ms ease, color 160ms ease, transform 160ms ease;
+  }
+
+  .ui-button-primary {
+    color: #FFFFFF;
+    background-color: var(--primary);
+    box-shadow: var(--glow-primary);
+  }
+
+  .ui-button-primary:hover:not(:disabled) {
+    background-color: #0092C5;
+    transform: translateY(-1px);
+  }
+
+  .ui-button-secondary {
+    color: var(--text);
+    border-color: rgb(255 45 149 / 44%);
+    background-color: rgb(255 45 149 / 12%);
+  }
+
+  .ui-button-secondary:hover:not(:disabled) {
+    background-color: rgb(255 45 149 / 20%);
+    box-shadow: var(--glow-secondary);
+  }
+
+  .ui-button-ghost {
+    color: var(--text-muted);
+    background-color: transparent;
+  }
+
+  .ui-button-ghost:hover:not(:disabled) {
+    color: var(--secondary);
+    background-color: rgb(255 45 149 / 10%);
+  }
+
+  .ui-button-danger {
+    color: var(--secondary);
+    border-color: rgb(255 45 149 / 42%);
+    background-color: rgb(255 45 149 / 14%);
+  }
+
+  .ui-button-danger:hover:not(:disabled) {
+    background-color: rgb(255 45 149 / 24%);
+  }
+
+  .ui-button:active:not(:disabled) {
+    transform: translateY(1px) scale(0.99);
+  }
+
+  .ui-button:disabled {
+    cursor: not-allowed;
+    opacity: 0.58;
+  }
+
+  .ui-input {
+    width: 100%;
+    border: 1px solid var(--border-strong);
+    border-radius: 0.75rem;
+    background-color: var(--background-secondary);
+    color: var(--text);
+    padding: 0.625rem 0.875rem;
+    transition: border-color 160ms ease, box-shadow 160ms ease;
+  }
+
+  .ui-input::placeholder {
+    color: var(--text-muted);
+  }
+
+  .ui-input:hover {
+    border-color: rgb(0 123 167 / 65%);
+  }
+
+  .ui-input:disabled {
+    cursor: not-allowed;
+    opacity: 0.6;
+  }
+
+  .ui-input:focus-visible {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgb(0 123 167 / 22%);
+  }
+
+  .ui-input[aria-invalid="true"]:focus-visible {
+    border-color: var(--secondary);
+    box-shadow: 0 0 0 3px rgb(255 45 149 / 20%);
+  }
+
+  .ui-border {
+    border: 1px solid var(--border);
+  }
+
+  .app-shell {
+    position: relative;
+    isolation: isolate;
+    min-height: 100vh;
+    background-color: var(--background);
+  }
+
+  .app-content {
+    position: relative;
+    z-index: 1;
+    min-height: 100vh;
+  }
+
+  .connected-network-backdrop {
+    position: fixed;
+    z-index: 0;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+    background-color: var(--background);
+    background-image:
+      radial-gradient(ellipse at 18% 22%, rgb(0 123 167 / 12%), transparent 42%),
+      radial-gradient(ellipse at 82% 76%, rgb(255 45 149 / 8%), transparent 38%);
+  }
+
+  .connected-network-canvas {
+    position: absolute;
+    inset: 0;
+    display: block;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+  }
+}
+
+@media (pointer: coarse) {
+  .ui-button,
+  .ui-input {
+    min-height: 44px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
   }
 }
 

@@ -172,8 +172,7 @@ export default function ProductForm({
     onSubmit(payload);
   };
 
-  const fieldClass =
-    'block w-full rounded-xl border bg-white px-3.5 py-2.5 text-sm text-slate-900 shadow-xs transition-colors focus:outline-none focus:ring-2';
+  const fieldClass = 'ui-input block w-full text-sm shadow-xs';
 
   return (
     <form onSubmit={handleSubmit} noValidate className="space-y-5">
@@ -198,7 +197,7 @@ export default function ProductForm({
       />
 
       <div className="space-y-1.5">
-        <label htmlFor="product-description" className="block text-sm font-medium text-slate-700">
+        <label htmlFor="product-description" className="block text-sm font-medium text-text">
           Description
         </label>
         <textarea
@@ -212,19 +211,20 @@ export default function ProductForm({
           placeholder="Who is this for, what problem does it solve, and what makes it different?"
           className={`${fieldClass} ${
             errors.description
-              ? 'border-rose-300 focus:border-rose-500 focus:ring-rose-500/20'
-              : 'border-slate-200 focus:border-indigo-500 focus:ring-indigo-500/20'
+              ? 'border-secondary/70 focus-visible:border-secondary'
+              : 'border-border-strong focus-visible:border-primary'
           }`}
+          aria-invalid={Boolean(errors.description)}
         />
         {errors.description ? (
-          <p className="text-xs font-medium text-rose-600">{errors.description}</p>
+          <p className="text-xs font-medium text-secondary">{errors.description}</p>
         ) : (
-          <p className="text-xs text-slate-500">{description.trim().length}/2000 characters</p>
+          <p className="text-xs text-text-muted">{description.trim().length}/2000 characters</p>
         )}
       </div>
 
       <div className="space-y-1.5">
-        <label htmlFor="product-category" className="block text-sm font-medium text-slate-700">
+        <label htmlFor="product-category" className="block text-sm font-medium text-text">
           Category
         </label>
         <select
@@ -235,9 +235,10 @@ export default function ProductForm({
           disabled={submitting}
           className={`${fieldClass} ${
             errors.category
-              ? 'border-rose-300 focus:border-rose-500 focus:ring-rose-500/20'
-              : 'border-slate-200 focus:border-indigo-500 focus:ring-indigo-500/20'
+              ? 'border-secondary/70 focus-visible:border-secondary'
+              : 'border-border-strong focus-visible:border-primary'
           }`}
+          aria-invalid={Boolean(errors.category)}
         >
           <option value="">Select a category</option>
           {PRODUCT_CATEGORIES.map((item) => (
@@ -246,7 +247,7 @@ export default function ProductForm({
             </option>
           ))}
         </select>
-        {errors.category && <p className="text-xs font-medium text-rose-600">{errors.category}</p>}
+        {errors.category && <p className="text-xs font-medium text-secondary">{errors.category}</p>}
       </div>
 
       <Input
@@ -268,10 +269,10 @@ export default function ProductForm({
       />
 
       <div className="space-y-1.5">
-        <label htmlFor="product-image" className="block text-sm font-medium text-slate-700">
-          Product image <span className="font-normal text-slate-500">(optional)</span>
+        <label htmlFor="product-image" className="block text-sm font-medium text-text">
+          Product image <span className="font-normal text-text-muted">(optional)</span>
         </label>
-        <div className="rounded-2xl border border-dashed border-slate-300 bg-slate-50/80 p-4">
+        <div className="rounded-2xl border border-dashed border-border-strong bg-surface-raised/60 p-4">
           {shownImage ? (
             <img
               src={shownImage}
@@ -279,7 +280,7 @@ export default function ProductForm({
               className="mb-4 h-48 w-full rounded-xl object-cover"
             />
           ) : (
-            <div className="mb-4 flex h-36 items-center justify-center rounded-xl bg-white text-slate-400">
+            <div className="mb-4 flex h-36 items-center justify-center rounded-xl bg-background-secondary text-text-muted">
               <ImagePlus className="h-8 w-8" />
             </div>
           )}
@@ -291,28 +292,28 @@ export default function ProductForm({
             accept="image/jpeg,image/png,image/webp,.jpg,.jpeg,.png,.webp"
             onChange={handleImageChange}
             disabled={submitting}
-            className="block w-full text-sm text-slate-600 file:mr-3 file:rounded-lg file:border-0 file:bg-indigo-50 file:px-3 file:py-2 file:text-sm file:font-semibold file:text-indigo-700 hover:file:bg-indigo-100"
+            className="block w-full text-sm text-text-muted file:mr-3 file:rounded-lg file:border-0 file:bg-primary/15 file:px-3 file:py-2 file:text-sm file:font-semibold file:text-sky-200 hover:file:bg-primary/25"
           />
-          <p className="mt-2 text-xs text-slate-500">JPEG, PNG, or WebP. Maximum size 2 MB.</p>
+          <p className="mt-2 text-xs text-text-muted">JPEG, PNG, or WebP. Maximum size 2 MB.</p>
           {imageFile && (
             <div className="mt-3 flex items-center justify-between gap-3">
-              <p className="truncate text-xs text-slate-600">{imageFile.name}</p>
+              <p className="truncate text-xs text-text-muted">{imageFile.name}</p>
               <button
                 type="button"
                 onClick={clearSelectedImage}
-                className="shrink-0 text-xs font-semibold text-indigo-700 hover:text-indigo-800"
+                className="inline-flex min-h-11 shrink-0 items-center px-3 text-xs font-semibold text-primary-text hover:text-secondary"
               >
                 Clear selection
               </button>
             </div>
           )}
           {!imageFile && existingImageUrl && (
-            <p className="mt-2 text-xs text-slate-500">
+            <p className="mt-2 text-xs text-text-muted">
               The current image stays unless you choose a replacement.
             </p>
           )}
         </div>
-        {errors.image && <p className="text-xs font-medium text-rose-600">{errors.image}</p>}
+        {errors.image && <p className="text-xs font-medium text-secondary">{errors.image}</p>}
       </div>
 
       <div className="flex flex-col-reverse gap-3 pt-2 sm:flex-row sm:justify-end">

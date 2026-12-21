@@ -257,11 +257,11 @@ export default function ConsumerProductDetailsPage() {
                 <img
                   src={imageUrl}
                   alt={product.title}
-                  className="h-64 w-full bg-slate-100 object-cover sm:h-80 md:h-full md:min-h-[28rem]"
+                  className="h-64 w-full bg-surface-raised object-cover sm:h-80 md:h-full md:min-h-[28rem]"
                   onError={() => setImageUnavailable(true)}
                 />
               ) : (
-                <div className="flex min-h-64 items-center justify-center bg-slate-100 text-slate-400 sm:min-h-80 md:min-h-[28rem]">
+                <div className="flex min-h-64 items-center justify-center bg-surface-raised text-text-muted sm:min-h-80 md:min-h-[28rem]">
                   <ImageOff className="h-10 w-10" aria-hidden="true" />
                   <span className="sr-only">No product image available</span>
                 </div>
@@ -269,17 +269,17 @@ export default function ConsumerProductDetailsPage() {
 
               <div className="p-6 sm:p-8 lg:p-10">
                 <Badge tone="indigo">{product.category}</Badge>
-                <h1 className="mt-4 text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl">
+                <h1 className="mt-4 text-2xl font-bold tracking-tight text-text sm:text-3xl">
                   {product.title}
                 </h1>
-                <p className="mt-4 text-2xl font-bold text-indigo-700">
+                <p className="mt-4 text-2xl font-bold text-primary">
                   {formatCurrency(product.expectedPrice)}
                 </p>
-                <div className="mt-7 border-t border-slate-200 pt-6">
-                  <h2 className="text-sm font-semibold uppercase tracking-wide text-slate-500">
+                <div className="mt-7 border-t border-border pt-6">
+                  <h2 className="text-sm font-semibold uppercase tracking-wide text-text-muted">
                     About this idea
                   </h2>
-                  <p className="mt-3 whitespace-pre-wrap text-sm leading-7 text-slate-700">
+                  <p className="mt-3 whitespace-pre-wrap text-sm leading-7 text-text-muted">
                     {product.description}
                   </p>
                 </div>
@@ -289,10 +289,10 @@ export default function ConsumerProductDetailsPage() {
 
           <section className="mt-6 grid gap-6 lg:grid-cols-2">
             <Card className="p-5 sm:p-6">
-              <h2 className="text-lg font-semibold text-slate-900">
+              <h2 className="text-lg font-semibold text-text">
                 Share your interest
               </h2>
-              <p className="mt-1 text-sm text-slate-600">
+              <p className="mt-1 text-sm text-text-muted">
                 Your vote can be changed whenever your opinion changes.
               </p>
 
@@ -345,14 +345,14 @@ export default function ConsumerProductDetailsPage() {
 
             <Card className="p-5 sm:p-6">
               <div>
-                <h2 className="text-lg font-semibold text-slate-900">
+                <h2 className="text-lg font-semibold text-text">
                   Your feedback
                 </h2>
-                <p className="mt-1 text-sm text-slate-600">
+                <p className="mt-1 text-sm text-text-muted">
                   Share a useful comment with this product&apos;s founder. Your
                   feedback is visible to you and the founder in ValidIQ.
                 </p>
-                <p className="mt-2 text-xs leading-5 text-slate-500">
+                <p className="mt-2 text-xs leading-5 text-text-muted">
                   Redacted feedback text may be processed by Google Gemini to
                   generate product insights. Avoid including personal details.
                 </p>
@@ -374,7 +374,7 @@ export default function ConsumerProductDetailsPage() {
               <form onSubmit={handleFeedbackSubmit} noValidate className="mt-4">
                 <label
                   htmlFor="product-feedback"
-                  className="block text-sm font-medium text-slate-700"
+                  className="block text-sm font-medium text-text"
                 >
                   {editingFeedbackId ? 'Edit feedback' : 'Add feedback'}
                 </label>
@@ -391,23 +391,24 @@ export default function ConsumerProductDetailsPage() {
                   disabled={savingFeedback}
                   placeholder="What do you like, or what could make this idea better?"
                   aria-describedby="feedback-guidance"
-                  className={`mt-1.5 block w-full rounded-xl border bg-white px-3.5 py-2.5 text-sm text-slate-900 shadow-xs transition-colors focus:outline-none focus:ring-2 ${
+                  aria-invalid={Boolean(feedbackError)}
+                  className={`ui-input mt-1.5 block w-full text-sm shadow-xs ${
                     feedbackError
-                      ? 'border-rose-300 focus:border-rose-500 focus:ring-rose-500/20'
-                      : 'border-slate-200 focus:border-indigo-500 focus:ring-indigo-500/20'
+                      ? 'border-secondary/70 focus-visible:border-secondary'
+                      : 'border-border-strong focus-visible:border-primary'
                   }`}
                 />
                 <div className="mt-1 flex flex-col justify-between gap-1 text-xs sm:flex-row">
                   {feedbackError ? (
-                    <p className="font-medium text-rose-600" role="alert">
+                    <p className="font-medium text-secondary" role="alert">
                       {feedbackError}
                     </p>
                   ) : (
-                    <p id="feedback-guidance" className="text-slate-500">
+                    <p id="feedback-guidance" className="text-text-muted">
                       Feedback must be 10–1000 characters.
                     </p>
                   )}
-                  <p className="text-right text-slate-500">
+                  <p className="text-right text-text-muted">
                     {feedbackText.trim().length}/{MAX_FEEDBACK_LENGTH}
                   </p>
                 </div>
@@ -433,8 +434,8 @@ export default function ConsumerProductDetailsPage() {
                 </div>
               </form>
 
-              <div className="mt-6 border-t border-slate-200 pt-5">
-                <h3 className="text-sm font-semibold text-slate-900">
+              <div className="mt-6 border-t border-border pt-5">
+                <h3 className="text-sm font-semibold text-text">
                   Your submitted feedback
                 </h3>
                 {loadingActivity ? (
@@ -450,12 +451,12 @@ export default function ConsumerProductDetailsPage() {
                 ) : (
                   <div className="mt-4 space-y-3">
                     {feedbackItems.map((item) => (
-                      <Card key={item._id} className="bg-slate-50/80 p-4">
-                        <p className="whitespace-pre-wrap text-sm leading-relaxed text-slate-700">
+                      <Card key={item._id} className="bg-surface-raised/65 p-4">
+                        <p className="whitespace-pre-wrap text-sm leading-relaxed text-text">
                           {item.feedback}
                         </p>
                         <div className="mt-3 flex flex-wrap items-center justify-between gap-2">
-                          <p className="text-xs text-slate-500">
+                          <p className="text-xs text-text-muted">
                             Updated {formatDate(item.updatedAt || item.createdAt)}
                           </p>
                           <div className="flex gap-2">
@@ -495,17 +496,17 @@ export default function ConsumerProductDetailsPage() {
       )}
 
       {pendingDelete && (
-        <div className="fixed inset-0 z-50 flex items-end justify-center bg-slate-900/50 p-4 sm:items-center">
+        <div className="fixed inset-0 z-50 flex items-end justify-center bg-black/70 p-4 backdrop-blur-sm sm:items-center">
           <div
             role="dialog"
             aria-modal="true"
             aria-labelledby="delete-feedback-title"
-            className="w-full max-w-md rounded-2xl bg-white p-6 shadow-xl"
+            className="ui-card w-full max-w-md rounded-2xl p-6"
           >
-            <h2 id="delete-feedback-title" className="text-lg font-semibold text-slate-900">
+            <h2 id="delete-feedback-title" className="text-lg font-semibold text-text">
               Delete this feedback?
             </h2>
-            <p className="mt-2 text-sm leading-relaxed text-slate-600">
+            <p className="mt-2 text-sm leading-relaxed text-text-muted">
               This comment will be removed from your account and the founder&apos;s
               feedback view.
             </p>

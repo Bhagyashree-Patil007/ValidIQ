@@ -207,25 +207,25 @@ export default function FounderProductValidationPage() {
           label: 'Interested',
           value: summary.interestedVotes,
           icon: ThumbsUp,
-          tone: 'text-emerald-700 bg-emerald-50',
+          tone: 'text-emerald-200 bg-emerald-500/10 ring-emerald-400/20',
         },
         {
           label: 'Not interested',
           value: summary.notInterestedVotes,
           icon: ThumbsDown,
-          tone: 'text-rose-700 bg-rose-50',
+          tone: 'text-rose-200 bg-secondary/10 ring-secondary/20',
         },
         {
           label: 'Total votes',
           value: summary.totalVotes,
           icon: Vote,
-          tone: 'text-indigo-700 bg-indigo-50',
+          tone: 'text-sky-200 bg-primary/10 ring-primary/20',
         },
         {
           label: 'Feedback entries',
           value: summary.totalFeedback,
           icon: MessageSquareText,
-          tone: 'text-sky-700 bg-sky-50',
+          tone: 'text-cyan-200 bg-cyan-500/10 ring-cyan-400/20',
         },
       ]
     : [];
@@ -235,17 +235,17 @@ export default function FounderProductValidationPage() {
         {
           label: 'Positive',
           value: sentimentDistribution.positive,
-          tone: 'border-emerald-200 bg-emerald-50 text-emerald-800',
+          tone: 'border-emerald-400/20 bg-emerald-500/10 text-emerald-200',
         },
         {
           label: 'Neutral',
           value: sentimentDistribution.neutral,
-          tone: 'border-slate-200 bg-slate-50 text-slate-700',
+          tone: 'border-border bg-surface-raised text-text-muted',
         },
         {
           label: 'Negative',
           value: sentimentDistribution.negative,
-          tone: 'border-rose-200 bg-rose-50 text-rose-800',
+          tone: 'border-secondary/25 bg-secondary/10 text-rose-200',
         },
       ]
     : [];
@@ -282,11 +282,11 @@ export default function FounderProductValidationPage() {
       )}
 
       <div className="mb-6">
-        <p className="text-sm font-semibold text-indigo-600">Founder workspace</p>
-        <h1 className="mt-1 text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl">
+        <p className="text-sm font-semibold text-primary-text">Founder workspace</p>
+        <h1 className="mt-1 text-2xl font-bold tracking-tight text-text sm:text-3xl">
           Product feedback
         </h1>
-        <p className="mt-2 text-sm text-slate-600">
+        <p className="mt-2 text-sm text-text-muted">
           Review consumer interest votes and comments for your product.
         </p>
       </div>
@@ -312,21 +312,21 @@ export default function FounderProductValidationPage() {
                 <img
                   src={imageUrl}
                   alt={product.title}
-                  className="h-48 w-full bg-slate-100 object-cover sm:h-full sm:min-h-56"
+                  className="h-48 w-full bg-surface-raised object-cover sm:h-full sm:min-h-56"
                   onError={() => setImageUnavailable(true)}
                 />
               ) : (
-                <div className="flex min-h-48 items-center justify-center bg-slate-100 text-slate-400 sm:min-h-56">
+                <div className="flex min-h-48 items-center justify-center bg-surface-raised text-text-muted sm:min-h-56">
                   <ImageOff className="h-8 w-8" aria-hidden="true" />
                   <span className="sr-only">No product image available</span>
                 </div>
               )}
               <div className="p-5 sm:p-7">
                 <Badge tone="slate">{product.category}</Badge>
-                <h2 className="mt-3 text-xl font-semibold text-slate-900">
+                <h2 className="mt-3 text-xl font-semibold text-text">
                   {product.title}
                 </h2>
-                <p className="mt-2 text-lg font-bold text-indigo-700">
+                <p className="mt-2 text-lg font-bold text-primary-text">
                   {formatCurrency(product.expectedPrice)}
                 </p>
               </div>
@@ -334,7 +334,7 @@ export default function FounderProductValidationPage() {
           </Card>
 
           <section className="mt-6" aria-label="Voting summary">
-            <h2 className="mb-3 text-sm font-semibold uppercase tracking-wide text-slate-500">
+            <h2 className="mb-3 text-sm font-semibold uppercase tracking-wide text-text-muted">
               Actual platform data
             </h2>
             <div className="grid grid-cols-2 gap-3 sm:grid-cols-4 sm:gap-4">
@@ -349,10 +349,10 @@ export default function FounderProductValidationPage() {
                         <Icon className="h-5 w-5" aria-hidden="true" />
                       </div>
                       <div className="min-w-0">
-                        <p className="text-2xl font-bold text-slate-900">
+                        <p className="text-2xl font-bold text-text">
                           {item.value}
                         </p>
-                        <p className="text-xs font-medium text-slate-500 sm:text-sm">
+                        <p className="text-xs font-medium text-text-muted sm:text-sm">
                           {item.label}
                         </p>
                       </div>
@@ -368,12 +368,12 @@ export default function FounderProductValidationPage() {
               <div>
                 <h2
                   id="ai-insights-title"
-                  className="flex items-center gap-2 text-xl font-semibold text-slate-900"
+                  className="flex items-center gap-2 text-xl font-semibold text-text"
                 >
-                  <Sparkles className="h-5 w-5 text-indigo-600" aria-hidden="true" />
+                  <Sparkles className="h-5 w-5 text-secondary" aria-hidden="true" />
                   AI product insights
                 </h2>
-                <p className="mt-1 text-sm text-slate-600">
+                <p className="mt-1 text-sm text-text-muted">
                   AI-generated interpretations are separate from the recorded
                   platform statistics above.
                 </p>
@@ -431,10 +431,10 @@ export default function FounderProductValidationPage() {
                   <Card className="p-5 sm:p-6">
                     <div className="flex flex-wrap items-start justify-between gap-3">
                       <div>
-                        <h3 className="text-base font-semibold text-slate-900">
+                        <h3 className="text-base font-semibold text-text">
                           Recorded product signals
                         </h3>
-                        <p className="mt-1 text-sm text-slate-600">
+                        <p className="mt-1 text-sm text-text-muted">
                           Exact counts from ValidIQ records; not AI estimates.
                         </p>
                       </div>
@@ -449,10 +449,10 @@ export default function FounderProductValidationPage() {
                       ].map(([label, value]) => (
                         <div
                           key={label}
-                          className="rounded-xl bg-slate-50 px-3 py-3"
+                          className="rounded-xl border border-border bg-surface-raised/70 px-3 py-3"
                         >
-                          <p className="text-xl font-bold text-slate-900">{value}</p>
-                          <p className="mt-1 text-xs font-medium text-slate-500">
+                          <p className="text-xl font-bold text-text">{value}</p>
+                          <p className="mt-1 text-xs font-medium text-text-muted">
                             {label}
                           </p>
                         </div>
@@ -461,10 +461,10 @@ export default function FounderProductValidationPage() {
                   </Card>
 
                   <Card className="p-5 sm:p-6">
-                    <h3 className="text-base font-semibold text-slate-900">
+                    <h3 className="text-base font-semibold text-text">
                       Sentiment analysis
                     </h3>
-                    <p className="mt-1 text-sm text-slate-600">
+                    <p className="mt-1 text-sm text-text-muted">
                       Feedback is classified individually; distribution counts
                       are calculated from those classifications.
                     </p>
@@ -492,13 +492,13 @@ export default function FounderProductValidationPage() {
                   </Card>
 
                   <Card className="p-5 sm:p-6">
-                    <h3 className="text-base font-semibold text-slate-900">
+                    <h3 className="text-base font-semibold text-text">
                       Consumer feedback summary
                     </h3>
-                    <p className="mt-2 text-sm leading-6 text-slate-700">
+                    <p className="mt-2 text-sm leading-6 text-text">
                       {insights.feedbackSummary}
                     </p>
-                    <h4 className="mt-5 text-sm font-semibold text-slate-900">
+                    <h4 className="mt-5 text-sm font-semibold text-text">
                       Common themes
                     </h4>
                     {insights.commonThemes.length > 0 ? (
@@ -506,14 +506,14 @@ export default function FounderProductValidationPage() {
                         {insights.commonThemes.map((theme) => (
                           <li
                             key={theme}
-                            className="rounded-lg bg-indigo-50 px-3 py-2 text-sm text-indigo-900"
+                            className="rounded-lg border border-primary/20 bg-primary/10 px-3 py-2 text-sm text-sky-100"
                           >
                             {theme}
                           </li>
                         ))}
                       </ul>
                     ) : (
-                      <p className="mt-2 text-sm text-slate-500">
+                      <p className="mt-2 text-sm text-text-muted">
                         No repeated themes were established by the available feedback.
                       </p>
                     )}
@@ -521,58 +521,58 @@ export default function FounderProductValidationPage() {
 
                   <div className="grid gap-4 lg:grid-cols-2">
                     <Card className="p-5 sm:p-6">
-                      <h3 className="flex items-center gap-2 text-base font-semibold text-emerald-800">
+                      <h3 className="flex items-center gap-2 text-base font-semibold text-emerald-200">
                         <ThumbsUp className="h-4 w-4" aria-hidden="true" />
                         Product strengths
                       </h3>
                       {insights.strengths.length > 0 ? (
                         <ul className="mt-3 list-disc space-y-2 pl-5">
                           {insights.strengths.map((item) => (
-                            <li key={item} className="text-sm leading-6 text-slate-700">
+                            <li key={item} className="text-sm leading-6 text-text">
                               {item}
                             </li>
                           ))}
                         </ul>
                       ) : (
-                        <p className="mt-3 text-sm text-slate-500">
+                        <p className="mt-3 text-sm text-text-muted">
                           No strengths were established by the available feedback.
                         </p>
                       )}
                     </Card>
 
                     <Card className="p-5 sm:p-6">
-                      <h3 className="flex items-center gap-2 text-base font-semibold text-rose-800">
+                      <h3 className="flex items-center gap-2 text-base font-semibold text-rose-200">
                         <ThumbsDown className="h-4 w-4" aria-hidden="true" />
                         Weaknesses and problems
                       </h3>
-                      <h4 className="mt-3 text-sm font-medium text-slate-700">
+                      <h4 className="mt-3 text-sm font-medium text-text">
                         Weaknesses
                       </h4>
                       <ul className="mt-2 list-disc space-y-2 pl-5">
                         {insights.weaknesses.length > 0 ? (
                           insights.weaknesses.map((item) => (
-                            <li key={item} className="text-sm leading-6 text-slate-700">
+                            <li key={item} className="text-sm leading-6 text-text">
                               {item}
                             </li>
                           ))
                         ) : (
-                          <li className="text-sm text-slate-500">
+                          <li className="text-sm text-text-muted">
                             No weaknesses were established.
                           </li>
                         )}
                       </ul>
-                      <h4 className="mt-4 text-sm font-medium text-slate-700">
+                      <h4 className="mt-4 text-sm font-medium text-text">
                         Frequently mentioned problems
                       </h4>
                       <ul className="mt-2 list-disc space-y-2 pl-5">
                         {insights.recurringProblems.length > 0 ? (
                           insights.recurringProblems.map((item) => (
-                            <li key={item} className="text-sm leading-6 text-slate-700">
+                            <li key={item} className="text-sm leading-6 text-text">
                               {item}
                             </li>
                           ))
                         ) : (
-                          <li className="text-sm text-slate-500">
+                          <li className="text-sm text-text-muted">
                             No recurring problems were established.
                           </li>
                         )}
@@ -581,31 +581,31 @@ export default function FounderProductValidationPage() {
                   </div>
 
                   <Card className="p-5 sm:p-6">
-                    <h3 className="flex items-center gap-2 text-base font-semibold text-indigo-900">
+                    <h3 className="flex items-center gap-2 text-base font-semibold text-sky-200">
                       <Lightbulb className="h-4 w-4" aria-hidden="true" />
                       Practical improvement suggestions
                     </h3>
                     {insights.improvementSuggestions.length > 0 ? (
-                      <ol className="mt-3 list-decimal space-y-2 pl-5 text-sm leading-6 text-slate-700">
+                      <ol className="mt-3 list-decimal space-y-2 pl-5 text-sm leading-6 text-text">
                         {insights.improvementSuggestions.map((item) => (
                           <li key={item}>{item}</li>
                         ))}
                       </ol>
                     ) : (
-                      <p className="mt-3 text-sm text-slate-500">
+                      <p className="mt-3 text-sm text-text-muted">
                         No specific improvements were supported by the available feedback.
                       </p>
                     )}
                   </Card>
 
-                  <Card className="border-indigo-200 bg-indigo-50/60 p-5 sm:p-6">
-                    <h3 className="text-base font-semibold text-indigo-950">
+                  <Card className="border-secondary/25 bg-secondary/5 p-5 shadow-surface sm:p-6">
+                    <h3 className="text-base font-semibold text-rose-100">
                       Overall product validation
                     </h3>
-                    <p className="mt-2 text-sm leading-6 text-slate-700">
+                    <p className="mt-2 text-sm leading-6 text-text">
                       {insights.overallValidation}
                     </p>
-                    <p className="mt-3 border-t border-indigo-200 pt-3 text-xs leading-5 text-slate-600">
+                    <p className="mt-3 border-t border-secondary/20 pt-3 text-xs leading-5 text-text-muted">
                       {insights.evidenceNote} Analyzed {insights.feedbackAnalyzed} of{' '}
                       {insightMetrics.totalFeedback} feedback submissions after
                       local identifier redaction.
@@ -623,11 +623,11 @@ export default function FounderProductValidationPage() {
               <div>
                 <h2
                   id="consumer-feedback-title"
-                  className="text-lg font-semibold text-slate-900"
+                  className="text-lg font-semibold text-text"
                 >
                   Consumer feedback
                 </h2>
-                <p className="mt-1 text-sm text-slate-600">
+                <p className="mt-1 text-sm text-text-muted">
                   Comments are shown without consumer account details.
                 </p>
               </div>
@@ -649,10 +649,10 @@ export default function FounderProductValidationPage() {
               <div className="mt-4 grid gap-4 md:grid-cols-2">
                 {feedback.map((item) => (
                   <Card key={item._id} className="p-5">
-                    <p className="whitespace-pre-wrap text-sm leading-relaxed text-slate-700">
+                    <p className="whitespace-pre-wrap text-sm leading-relaxed text-text">
                       {item.feedback}
                     </p>
-                    <p className="mt-4 border-t border-slate-100 pt-3 text-xs text-slate-500">
+                    <p className="mt-4 border-t border-border pt-3 text-xs text-text-muted">
                       Submitted {formatDate(item.createdAt)}
                       {item.updatedAt &&
                       new Date(item.updatedAt).getTime() !==

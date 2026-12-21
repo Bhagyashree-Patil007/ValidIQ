@@ -126,20 +126,20 @@ function sameFilters(first, second) {
 
 function MetricCard({ label, value, icon: Icon, tone }) {
   const tones = {
-    indigo: 'bg-indigo-50 text-indigo-600 ring-indigo-100',
-    emerald: 'bg-emerald-50 text-emerald-600 ring-emerald-100',
-    orange: 'bg-orange-50 text-orange-600 ring-orange-100',
-    teal: 'bg-teal-50 text-teal-600 ring-teal-100',
-    violet: 'bg-violet-50 text-violet-600 ring-violet-100',
-    slate: 'bg-slate-100 text-slate-600 ring-slate-200',
+    indigo: 'bg-primary/10 text-sky-200 ring-primary/20',
+    emerald: 'bg-emerald-500/10 text-emerald-200 ring-emerald-400/20',
+    orange: 'bg-orange-500/10 text-orange-200 ring-orange-400/20',
+    teal: 'bg-cyan-500/10 text-cyan-200 ring-cyan-400/20',
+    violet: 'bg-secondary/10 text-rose-200 ring-secondary/20',
+    slate: 'bg-surface-raised text-text-muted ring-border',
   };
 
   return (
     <Card className="p-4 sm:p-5">
       <div className="flex items-start justify-between gap-3">
         <div className="min-w-0">
-          <p className="text-xs font-medium text-slate-500 sm:text-sm">{label}</p>
-          <p className="mt-2 text-2xl font-bold tracking-tight text-slate-900">
+          <p className="text-xs font-medium text-text-muted sm:text-sm">{label}</p>
+          <p className="mt-2 text-2xl font-bold tracking-tight text-text">
             {value}
           </p>
         </div>
@@ -158,17 +158,17 @@ function MetricCard({ label, value, icon: Icon, tone }) {
 function ProductPerformanceTable({ products }) {
   return (
     <Card className="overflow-hidden">
-      <div className="border-b border-slate-200 px-5 py-5 sm:px-6">
-        <h2 className="text-base font-semibold text-slate-900">
+      <div className="border-b border-border px-5 py-5 sm:px-6">
+        <h2 className="text-base font-semibold text-text">
           Product performance
         </h2>
-        <p className="mt-1 text-sm text-slate-500">
+        <p className="mt-1 text-sm text-text-muted">
           Current vote and feedback records for each matching product.
         </p>
       </div>
       <div className="overflow-x-auto">
-        <table className="min-w-[850px] w-full divide-y divide-slate-200 text-left text-sm">
-          <thead className="bg-slate-50 text-xs font-semibold uppercase tracking-wide text-slate-500">
+        <table className="min-w-[850px] w-full divide-y divide-border text-left text-sm">
+          <thead className="bg-surface-raised/70 text-xs font-semibold uppercase tracking-wide text-text-muted">
             <tr>
               <th scope="col" className="px-5 py-3.5">Product</th>
               <th scope="col" className="px-5 py-3.5">Category</th>
@@ -179,31 +179,31 @@ function ProductPerformanceTable({ products }) {
               <th scope="col" className="px-5 py-3.5 text-right">Interest rate</th>
             </tr>
           </thead>
-          <tbody className="divide-y divide-slate-100 bg-white">
+          <tbody className="divide-y divide-border bg-surface/40">
             {products.map((product) => (
-              <tr key={product.productId} className="hover:bg-slate-50/70">
-                <td className="px-5 py-4 font-medium text-slate-900">
+              <tr key={product.productId} className="hover:bg-primary/5">
+                <td className="px-5 py-4 font-medium text-text">
                   <Link
-                    className="hover:text-indigo-700 hover:underline"
+                    className="hover:text-primary-text hover:underline"
                     to={`/founder/products/${product.productId}/validation`}
                   >
                     {product.title}
                   </Link>
                 </td>
-                <td className="px-5 py-4 text-slate-600">{product.category}</td>
-                <td className="px-5 py-4 text-right tabular-nums text-slate-700">
+                <td className="px-5 py-4 text-text-muted">{product.category}</td>
+                <td className="px-5 py-4 text-right tabular-nums text-text">
                   {formatNumber(product.totalVotes)}
                 </td>
-                <td className="px-5 py-4 text-right tabular-nums text-emerald-700">
+                <td className="px-5 py-4 text-right tabular-nums text-emerald-300">
                   {formatNumber(product.interestedVotes)}
                 </td>
-                <td className="px-5 py-4 text-right tabular-nums text-orange-700">
+                <td className="px-5 py-4 text-right tabular-nums text-orange-300">
                   {formatNumber(product.notInterestedVotes)}
                 </td>
-                <td className="px-5 py-4 text-right tabular-nums text-slate-700">
+                <td className="px-5 py-4 text-right tabular-nums text-text">
                   {formatNumber(product.totalFeedback)}
                 </td>
-                <td className="px-5 py-4 text-right font-semibold tabular-nums text-slate-800">
+                <td className="px-5 py-4 text-right font-semibold tabular-nums text-text">
                   {formatRate(product.interestRate)}
                 </td>
               </tr>
@@ -211,7 +211,7 @@ function ProductPerformanceTable({ products }) {
           </tbody>
         </table>
       </div>
-      <p className="border-t border-slate-100 px-5 py-3 text-xs text-slate-500 sm:px-6">
+      <p className="border-t border-border px-5 py-3 text-xs text-text-muted sm:px-6">
         Vote records show their current choice. Trend dates use each record’s original creation date.
       </p>
     </Card>
@@ -376,13 +376,13 @@ export default function FounderAnalyticsPage() {
 
   return (
     <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
-      <header className="relative overflow-hidden rounded-3xl bg-slate-900 p-6 text-white shadow-xl sm:p-9">
-        <div className="pointer-events-none absolute -right-14 -top-14 h-56 w-56 rounded-full bg-indigo-500/20 blur-3xl" />
+      <header className="relative overflow-hidden rounded-3xl border border-border bg-gradient-to-br from-surface/95 via-background-secondary/90 to-surface-raised/85 p-6 text-text shadow-surface backdrop-blur-xl sm:p-9">
+        <div className="pointer-events-none absolute -right-14 -top-14 h-56 w-56 rounded-full bg-primary/10 blur-3xl" />
         <div className="relative flex flex-col justify-between gap-6 sm:flex-row sm:items-center">
           <div>
             <Badge
               tone="indigo"
-              className="bg-indigo-500/20 text-indigo-200 ring-indigo-400/30"
+              className="bg-primary/15 text-sky-200 ring-primary/30"
             >
               <BarChart3 className="h-3.5 w-3.5" />
               Founder Analytics
@@ -390,7 +390,7 @@ export default function FounderAnalyticsPage() {
             <h1 className="mt-4 text-2xl font-bold tracking-tight sm:text-3xl">
               Product analytics
             </h1>
-            <p className="mt-2 max-w-2xl text-sm leading-relaxed text-slate-300">
+            <p className="mt-2 max-w-2xl text-sm leading-relaxed text-text-muted">
               Review actual vote and feedback records for products you own. No consumer
               identity or personal information is included.
             </p>
@@ -405,10 +405,10 @@ export default function FounderAnalyticsPage() {
       <section aria-labelledby="analytics-filters-title" className="mt-7">
         <Card className="p-5 sm:p-6">
           <div className="mb-5">
-            <h2 id="analytics-filters-title" className="text-base font-semibold text-slate-900">
+            <h2 id="analytics-filters-title" className="text-base font-semibold text-text">
               Filters
             </h2>
-            <p className="mt-1 text-sm text-slate-500">
+            <p className="mt-1 text-sm text-text-muted">
               Choose filters and apply them to refresh the dashboard.
             </p>
           </div>
@@ -483,16 +483,16 @@ export default function FounderAnalyticsPage() {
             <section aria-labelledby="analytics-summary-title">
               <div className="mb-4 flex flex-col justify-between gap-2 sm:flex-row sm:items-end">
                 <div>
-                  <h2 id="analytics-summary-title" className="text-lg font-semibold text-slate-900">
+                  <h2 id="analytics-summary-title" className="text-lg font-semibold text-text">
                     Summary
                   </h2>
-                  <p className="mt-1 text-sm text-slate-500">
+                  <p className="mt-1 text-sm text-text-muted">
                     {analytics.activityPeriod.scope === 'all_time'
                       ? 'Vote and feedback totals cover all time.'
                       : `Activity totals: ${formatUtcDate(analytics.activityPeriod.from)} – ${formatUtcDate(analytics.activityPeriod.to)} (UTC).`}
                   </p>
                 </div>
-                <p className="text-xs text-slate-500">
+                <p className="text-xs text-text-muted">
                   Trend period: {formatUtcDate(analytics.trendPeriod.from)} –{' '}
                   {formatUtcDate(analytics.trendPeriod.to)} (UTC, {analytics.trendPeriod.granularity})
                 </p>
@@ -551,7 +551,7 @@ export default function FounderAnalyticsPage() {
             {analytics.productPerformance.length > 0 ? (
               <ProductPerformanceTable products={analytics.productPerformance} />
             ) : (
-              <Card className="p-6 text-sm text-slate-600">
+              <Card className="p-6 text-sm text-text-muted">
                 No product performance records are available for these filters.
               </Card>
             )}

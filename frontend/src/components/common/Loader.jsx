@@ -2,8 +2,12 @@ import { Loader2 } from 'lucide-react';
 
 export default function Loader({ label = 'Loading...', fullScreen = false }) {
   const content = (
-    <div className="flex flex-col items-center justify-center gap-3 text-slate-600">
-      <Loader2 className="h-7 w-7 animate-spin text-indigo-600" />
+    <div
+      role="status"
+      aria-live="polite"
+      className="flex flex-col items-center justify-center gap-3 text-text-muted"
+    >
+      <Loader2 className="h-7 w-7 animate-spin text-primary" />
       {label && <p className="text-sm font-medium">{label}</p>}
     </div>
   );

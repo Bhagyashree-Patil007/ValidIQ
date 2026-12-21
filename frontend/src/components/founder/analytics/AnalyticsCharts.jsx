@@ -15,7 +15,7 @@ import {
 } from 'recharts';
 import Card from '../../common/Card.jsx';
 
-const VOTE_COLORS = ['#4f46e5', '#f97316'];
+const VOTE_COLORS = ['#007BA7', '#FF2D95'];
 
 function formatBucket(value, granularity) {
   const date = new Date(value);
@@ -38,8 +38,8 @@ function ChartPanel({ title, description, children }) {
   return (
     <Card className="min-w-0 p-5 sm:p-6">
       <div className="mb-5">
-        <h2 className="text-base font-semibold text-slate-900">{title}</h2>
-        <p className="mt-1 text-xs leading-relaxed text-slate-500">{description}</p>
+        <h2 className="text-base font-semibold text-text">{title}</h2>
+        <p className="mt-1 text-xs leading-relaxed text-text-muted">{description}</p>
       </div>
       {children}
     </Card>
@@ -48,7 +48,7 @@ function ChartPanel({ title, description, children }) {
 
 function NoChartData({ children }) {
   return (
-    <div className="flex h-64 items-center justify-center rounded-xl bg-slate-50 px-5 text-center text-sm text-slate-500">
+    <div className="flex h-64 items-center justify-center rounded-xl border border-border bg-surface-raised/60 px-5 text-center text-sm text-text-muted">
       {children}
     </div>
   );
@@ -63,19 +63,21 @@ function TrendChart({ data, granularity, dataKey, color, emptyMessage }) {
     <div className="h-64 w-full">
       <ResponsiveContainer width="100%" height="100%">
         <LineChart data={data} margin={{ top: 8, right: 12, bottom: 4, left: -18 }}>
-          <CartesianGrid stroke="#e2e8f0" strokeDasharray="3 3" />
+          <CartesianGrid stroke="rgba(148, 163, 184, 0.18)" strokeDasharray="3 3" />
           <XAxis
             dataKey="bucket"
             tickFormatter={(value) => formatBucket(value, granularity)}
-            tick={{ fill: '#64748b', fontSize: 11 }}
+            tick={{ fill: '#9ca3af', fontSize: 11 }}
             minTickGap={24}
           />
-          <YAxis allowDecimals={false} tick={{ fill: '#64748b', fontSize: 11 }} />
+          <YAxis allowDecimals={false} tick={{ fill: '#9ca3af', fontSize: 11 }} />
           <Tooltip
             labelFormatter={(value) => formatBucket(value, granularity)}
             contentStyle={{
               borderRadius: '12px',
-              borderColor: '#e2e8f0',
+              borderColor: 'rgba(255, 255, 255, 0.14)',
+              backgroundColor: '#12161a',
+              color: '#f3f4f6',
               fontSize: '12px',
             }}
           />
@@ -112,7 +114,7 @@ export default function AnalyticsCharts({ analytics }) {
           data={voteTrends}
           granularity={trendPeriod.granularity}
           dataKey="count"
-          color="#4f46e5"
+          color="#007BA7"
           emptyMessage="No vote records were created during this reporting period."
         />
       </ChartPanel>
@@ -125,7 +127,7 @@ export default function AnalyticsCharts({ analytics }) {
           data={feedbackTrends}
           granularity={trendPeriod.granularity}
           dataKey="count"
-          color="#0f766e"
+          color="#FF2D95"
           emptyMessage="No feedback records were created during this reporting period."
         />
       </ChartPanel>
@@ -143,40 +145,42 @@ export default function AnalyticsCharts({ analytics }) {
                 data={categoryAnalytics}
                 margin={{ top: 8, right: 8, bottom: 48, left: -16 }}
               >
-                <CartesianGrid stroke="#e2e8f0" strokeDasharray="3 3" />
+                <CartesianGrid stroke="rgba(148, 163, 184, 0.18)" strokeDasharray="3 3" />
                 <XAxis
                   dataKey="category"
                   interval={0}
                   angle={-18}
                   textAnchor="end"
                   height={68}
-                  tick={{ fill: '#64748b', fontSize: 10 }}
+                  tick={{ fill: '#9ca3af', fontSize: 10 }}
                 />
-                <YAxis allowDecimals={false} tick={{ fill: '#64748b', fontSize: 11 }} />
+                <YAxis allowDecimals={false} tick={{ fill: '#9ca3af', fontSize: 11 }} />
                 <Tooltip
                   contentStyle={{
                     borderRadius: '12px',
-                    borderColor: '#e2e8f0',
+                    borderColor: 'rgba(255, 255, 255, 0.14)',
+                    backgroundColor: '#12161a',
+                    color: '#f3f4f6',
                     fontSize: '12px',
                   }}
                 />
-                <Legend wrapperStyle={{ fontSize: '12px' }} />
+                <Legend wrapperStyle={{ color: '#d1d5db', fontSize: '12px' }} />
                 <Bar
                   dataKey="interestedVotes"
                   name="Interested votes"
-                  fill="#4f46e5"
+                  fill="#007BA7"
                   radius={[4, 4, 0, 0]}
                 />
                 <Bar
                   dataKey="notInterestedVotes"
                   name="Not interested"
-                  fill="#f97316"
+                  fill="#FF2D95"
                   radius={[4, 4, 0, 0]}
                 />
                 <Bar
                   dataKey="totalFeedback"
                   name="Feedback"
-                  fill="#0f766e"
+                  fill="#45b5a8"
                   radius={[4, 4, 0, 0]}
                 />
               </BarChart>
@@ -216,11 +220,13 @@ export default function AnalyticsCharts({ analytics }) {
                 <Tooltip
                   contentStyle={{
                     borderRadius: '12px',
-                    borderColor: '#e2e8f0',
+                    borderColor: 'rgba(255, 255, 255, 0.14)',
+                    backgroundColor: '#12161a',
+                    color: '#f3f4f6',
                     fontSize: '12px',
                   }}
                 />
-                <Legend wrapperStyle={{ fontSize: '12px' }} />
+                <Legend wrapperStyle={{ color: '#d1d5db', fontSize: '12px' }} />
               </PieChart>
             </ResponsiveContainer>
           </div>

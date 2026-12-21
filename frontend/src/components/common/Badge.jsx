@@ -1,9 +1,9 @@
 const tones = {
-  indigo: 'bg-indigo-50 text-indigo-700 ring-indigo-200/80',
-  slate: 'bg-slate-100 text-slate-700 ring-slate-200/80',
-  emerald: 'bg-emerald-50 text-emerald-700 ring-emerald-200/80',
-  amber: 'bg-amber-50 text-amber-700 ring-amber-200/80',
-  rose: 'bg-rose-50 text-rose-700 ring-rose-200/80',
+  indigo: 'bg-primary/15 text-sky-200 ring-primary/35',
+  slate: 'bg-surface-raised text-text-muted ring-border',
+  emerald: 'bg-emerald-400/10 text-emerald-200 ring-emerald-400/30',
+  amber: 'bg-amber-300/10 text-amber-100 ring-amber-300/30',
+  rose: 'bg-secondary/10 text-pink-200 ring-secondary/35',
 };
 
 export default function Badge({ children, tone = 'indigo', className = '' }) {
